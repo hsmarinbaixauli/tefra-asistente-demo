@@ -1,3 +1,6 @@
+![Portada de la web de demostración de Tefra: la marca TEFRA hecha de partículas de ceniza sobre una foto oscura de los viñedos de La Geria, el titular «Vino que crece en la ceniza» y un buscador que pregunta «¿Para qué es el vino?»](docs/banner.webp)
+<sub>Banner: captura de la web de demostración. Foto de fondo: «La Geria, Lanzarote, Canary Islands, vines are grown in volcanic ash compartments», de Tamara Kulikova ([Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=49644505)), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), en gris con duotono, recortada y con texto y partículas encima. El banner se comparte con la misma licencia.</sub>
+
 # Tefra · Asistente de compras con IA y evals con un juez calibrado
 
 Es un asistente de compras para una tienda de vino online. Funciona con un modelo local (Gemma 4 12B en LM Studio), solo recomienda productos reales del catálogo gracias a un RAG híbrido y, cuando el modelo incumple una regla, el código la hace cumplir. Viene con todo el sistema de evals: un golden dataset de 53 casos, un juez LLM calibrado con etiquetas humanas y todas las mediciones, desde la primera línea base hasta la v1.0 congelada.

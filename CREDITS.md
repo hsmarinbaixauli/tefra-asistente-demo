@@ -22,6 +22,7 @@ Derived files, shared under the license of their source photo:
 - `public/assets/botellas/exp-at.webp`: colour crop of the MiljenkoSuljic photo, CC BY-SA 4.0.
 - `public/assets/botellas/exp-ve.webp`: colour crop of a Paul Stephenson photo, CC BY 2.0.
 - `public/og.jpg`: a screenshot of the hero, which includes the Kulikova photo, CC BY-SA 4.0.
+- `docs/banner.webp`: a screenshot of the hero for the README, which includes the Kulikova photo (grayscale with duotone, cropped, with the page's text and particles on top), CC BY-SA 4.0.
 
 ## AI-generated images
 

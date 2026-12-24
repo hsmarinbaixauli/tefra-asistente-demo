@@ -1,3 +1,6 @@
+![Homepage of the Tefra demo site: the TEFRA wordmark made of ash particles over a dark photo of the La Geria vineyards, the headline "Vino que crece en la ceniza" (Wine that grows in the ash) and a search box asking "¿Para qué es el vino?" (What is the wine for?)](docs/banner.webp)
+<sub>Banner: screenshot of the demo site. Background photo: “La Geria, Lanzarote, Canary Islands, vines are grown in volcanic ash compartments” by Tamara Kulikova ([Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=49644505)), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), in grayscale with duotone, cropped and with text and particles on top. The banner is shared under the same license.</sub>
+
 # Tefra · AI shopping assistant with a calibrated eval harness
 
 A shopping assistant for an online wine shop. It runs on a local model (Gemma 4 12B in LM Studio), recommends only real products from the catalog through hybrid RAG, and enforces the rules the model keeps breaking in code. It comes with an evaluation harness: a 53-case golden dataset, an LLM judge calibrated against human labels, and every measurement from the first baseline to the frozen v1.0.
