@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+__pycache__/
+evals/.hash_modelos.json
+evals/resultados.json
+evals/veredictos.json

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tefra · Vino que crece en la ceniza · Bodega volcánica de Lanzarote (demo)</title>
+  <meta name="description" content="Tefra es una bodega volcánica de Lanzarote (proyecto de demostración): cada cepa vive en su propio cráter de picón negro. Vinos salinos y atlánticos, tienda online y un asistente que te ayuda a elegir.">
+  <meta name="theme-color" content="#0E0D0C">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("fuentes")},2500)</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tefra · Vino que crece en la ceniza">
+  <meta property="og:description" content="Bodega volcánica de Lanzarote (proyecto de demostración). Cada cepa vive en su propio cráter de ceniza.">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/fotos/campo-zocos-m-600.avif 600w, /assets/fotos/campo-zocos-m-1000.avif 1000w" imagesizes="100vw" media="(max-width: 699px)">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/fotos/campo-zocos-800.avif 800w, /assets/fotos/campo-zocos-1400.avif 1400w, /assets/fotos/campo-zocos-2200.avif 2200w" imagesizes="100vw" media="(min-width: 700px)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Winery",
+    "name": "Tefra (proyecto de demostración)",
+    "description": "Bodega volcánica ficticia de Lanzarote, creada como proyecto de demostración. Vinos de Malvasía Volcánica, Listán Negro y Diego cultivados en hoyos de picón.",
+    "address": { "@type": "PostalAddress", "addressRegion": "Lanzarote, Islas Canarias", "addressCountry": "ES" },
+    "email": "hola@tefra.example"
+  }
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" data-cabecera>
+    <a class="cabecera-marca" href="#inicio" aria-label="Tefra, inicio">TEFRA</a>
+    <nav class="cabecera-nav" aria-label="Principal">
+      <a href="#hoyo">La finca</a>
+      <a href="#vinos">Los vinos</a>
+      <a href="#visitas">Visitas</a>
+      <a href="#club">Club</a>
+    </nav>
+    <div class="cabecera-acciones">
+      <button class="btn btn-fantasma cabecera-preguntar" type="button" data-abrir-asistente=""><span>Pregunta<span class="etq-larga"> al asistente IA</span></span> <kbd class="atajo" aria-hidden="true">Ctrl K</kbd></button>
+      <button class="btn btn-fantasma cabecera-carrito" type="button" data-carrito aria-label="Carrito, 0 artículos">Carrito <span class="cabecera-contador" data-contador>0</span></button>
+    </div>
+  </header>
+
+  <p class="hud" data-hud aria-live="off"><span data-hud-hora>Lanzarote</span> <span class="hud-sep" aria-hidden="true">·</span> <span data-hud-estado>Visitas de martes a sábado</span></p>
+
+  <canvas class="ceniza" data-ceniza aria-hidden="true"></canvas>
+
+  <main id="contenido">
+    <!-- B01 · Gancho -->
+    <section class="gancho" id="inicio" data-beat="gancho" aria-labelledby="titulo">
+      <div class="gancho-fondo duo" aria-hidden="true">
+        <tefra-foto nombre="campo-zocos" anchos="800,1400,2200" movil="campo-zocos-m:600,1000" w="3840" h="2531" alt="" sizes="100vw" prioridad></tefra-foto>
+      </div>
+      <p class="gancho-marca" aria-hidden="true" data-marca-texto>TEFRA</p>
+      <div class="gancho-texto">
+        <h1 class="gancho-titular" id="titulo" data-encender>Vino que crece en la ceniza</h1>
+        <p class="gancho-sub">Tefra es una bodega de Lanzarote. Plantamos cada cepa en su propio cráter de picón negro y hacemos vinos salinos, atlánticos y de poca producción.</p>
+      </div>
+      <form class="buscador" data-asistente-buscar role="search" aria-label="Pregunta al asistente de compras">
+        <label class="buscador-etiqueta" for="buscador-campo">¿Para qué es el vino?</label>
+        <div class="buscador-fila">
+          <input class="buscador-campo" id="buscador-campo" type="text" name="q" autocomplete="off" placeholder="Un regalo de unos 40 €, algo para marisco…" data-placeholders="Un regalo de unos 40 € para alguien que sabe de vino|Un blanco para una mariscada|Un tinto con cuerpo para el asado del domingo|No sé nada de vino: ¿por dónde empiezo?|Algo especial para un aniversario">
+          <button class="btn btn-accion" type="submit">Preguntar</button>
+        </div>
+        <p class="buscador-nota">Te responde un asistente con IA que conoce los <!--NUM--> vinos y experiencias de la bodega. <a href="#vinos">O mira la tienda</a>.</p>
+      </form>
+    </section>
+
+    <!-- B03 · El hoyo (clímax) -->
+    <section class="hoyo" id="hoyo" data-beat="hoyo" aria-labelledby="hoyo-titulo">
+      <div class="hoyo-escena" data-hoyo-escena>
+        <div class="hoyo-foto duo" data-hoyo-foto>
+          <tefra-foto nombre="campo-zocos" anchos="800,1400,2200" movil="campo-zocos-m:600,1000" w="3840" h="2531" alt="Viñedo de La Geria visto desde arriba: cientos de muros de piedra en media luna sobre ceniza negra, con montañas volcánicas al fondo" sizes="100vw"></tefra-foto>
+        </div>
+        <div class="hoyo-texto">
+          <h2 class="hoyo-titulo" id="hoyo-titulo">Una cepa, un cráter</h2>
+          <ol class="hoyo-pasos" data-hoyo-pasos>
+            <li class="hoyo-paso" data-paso="0">
+              <h3 class="hoyo-verbo">Cavar</h3>
+              <p>Cavamos en la ceniza hasta encontrar la tierra que quedó debajo. El hoyo es ancho como una habitación.</p>
+            </li>
+            <li class="hoyo-paso" data-paso="1">
+              <h3 class="hoyo-verbo">Proteger</h3>
+              <p>Levantamos un zoco: media luna de piedra volcánica, sin argamasa, que corta el alisio por el noreste.</p>
+            </li>
+            <li class="hoyo-paso" data-paso="2">
+              <h3 class="hoyo-verbo">Repetir</h3>
+              <p>Cada cepa vive sola, en su cráter. Miles de veces, a mano: no entra ninguna máquina.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="hoyo-esquemas" aria-hidden="true">
+          <svg class="esquema" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="100" cy="100" rx="84" ry="76"/><ellipse cx="100" cy="100" rx="62" ry="56" stroke-dasharray="2 6"/><ellipse cx="100" cy="100" rx="40" ry="36" stroke-dasharray="2 6"/></g><circle cx="100" cy="100" r="7" fill="#C5E04E"/></svg>
+          <svg class="esquema" viewBox="0 0 200 200"><path d="M 14 104 A 86 86 0 0 1 186 104" fill="none" stroke="#B4532A" stroke-width="14" stroke-linecap="round" stroke-dasharray="9 4"/><ellipse cx="100" cy="108" rx="62" ry="56" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 6"/><circle cx="100" cy="108" r="7" fill="#C5E04E"/></svg>
+          <svg class="esquema" viewBox="0 0 200 200"><g fill="none" stroke="#B4532A" stroke-width="5" stroke-linecap="round"><path d="M 20 60 a 22 22 0 0 1 44 0"/><path d="M 78 60 a 22 22 0 0 1 44 0"/><path d="M 136 60 a 22 22 0 0 1 44 0"/><path d="M 49 112 a 22 22 0 0 1 44 0"/><path d="M 107 112 a 22 22 0 0 1 44 0"/><path d="M 20 164 a 22 22 0 0 1 44 0"/><path d="M 78 164 a 22 22 0 0 1 44 0"/><path d="M 136 164 a 22 22 0 0 1 44 0"/></g><g fill="#C5E04E"><circle cx="42" cy="62" r="4"/><circle cx="100" cy="62" r="4"/><circle cx="158" cy="62" r="4"/><circle cx="71" cy="114" r="4"/><circle cx="129" cy="114" r="4"/><circle cx="42" cy="166" r="4"/><circle cx="100" cy="166" r="4"/><circle cx="158" cy="166" r="4"/></g></svg>
+        </div>
+        <p class="hoyo-pie">La Geria, Lanzarote</p>
+      </div>
+    </section>
+
+    <!-- B04 · La noche -->
+    <section class="noche" id="noche" data-beat="noche" aria-labelledby="noche-titulo">
+      <div class="noche-escena" data-noche-escena>
+        <div class="noche-foto duo duo-dia" data-noche-foto>
+          <tefra-foto nombre="hoyo-cepa" anchos="800,1400,2200" movil="hoyo-cepa-m:600,1000" w="3216" h="2144" alt="Una cepa sola dentro de su hoyo de ceniza negra, protegida por un muro de piedra en media luna" sizes="100vw"></tefra-foto>
+        </div>
+        <div class="noche-texto">
+          <h2 class="noche-titulo" id="noche-titulo">Nadie riega aquí</h2>
+          <p class="afirmacion">En Lanzarote casi no llueve. De noche, el picón atrapa la humedad del alisio y se la da a la raíz, gota a gota.</p>
+          <p class="noche-remate">La planta bebe del aire.</p>
+        </div>
+        <p class="noche-pie">Una cepa en su hoyo, La Geria</p>
+      </div>
+    </section>
+
+    <!-- B04b · 1730: el porqué de la ceniza, ya fuera de la escena de partículas -->
+    <section class="anio" id="historia" data-beat="anio" aria-labelledby="anio-titulo">
+      <div class="anio-cifra" aria-hidden="true" data-anio>1730</div>
+      <div class="anio-texto">
+        <h2 class="anio-titulo" id="anio-titulo" data-encender>La tierra se abrió seis años</h2>
+        <p class="afirmacion" data-entrar>El 1 de septiembre de 1730 se abrió la tierra en Timanfaya. Durante seis años, el volcán cubrió de ceniza una cuarta parte de Lanzarote.</p>
+        <p data-entrar>Los campesinos no se fueron. Aprendieron a cultivar debajo.</p>
+      </div>
+      <figure class="anio-foto duo duo-oxido" data-entrar>
+        <tefra-foto nombre="timanfaya" anchos="800,1400,2200" w="3840" h="2160" alt="Las montañas de fuego de Timanfaya: conos volcánicos rojizos y negros junto al mar" sizes="(min-width: 900px) 50vw, 100vw"></tefra-foto>
+        <figcaption>Montañas de fuego, Timanfaya (Lanzarote)</figcaption>
+      </figure>
+    </section>
+
+    <!-- B05 · Las uvas -->
+    <section class="uvas" id="uvas" aria-labelledby="uvas-titulo">
+      <div class="marquesina" aria-hidden="true" data-marquesina>
+        <div class="marquesina-pista" data-marquesina-pista>
+          <span>Malvasía Volcánica</span><span>Listán Negro</span><span>Diego</span><span>Listán Blanco</span><span>Moscatel</span><span>Tintilla</span>
+        </div>
+      </div>
+      <div class="uvas-cuerpo">
+        <h2 class="uvas-titulo" id="uvas-titulo" data-encender>Tres uvas que el volcán guardó</h2>
+        <div class="uvas-lista">
+          <article class="uva" data-entrar>
+            <h3 class="uva-nombre">Malvasía Volcánica</h3>
+            <p>Sal, hinojo y flor. La uva que define la isla: casi todos nuestros blancos salen de ella.</p>
+          </article>
+          <article class="uva" data-entrar>
+            <h3 class="uva-nombre">Listán Negro</h3>
+            <p>Tinto ligero y atlántico, de fruta roja y pimienta. Se bebe fresco.</p>
+          </article>
+          <article class="uva" data-entrar>
+            <h3 class="uva-nombre">Diego</h3>
+            <p>Casi perdida. Sobrevive en unos pocos hoyos y da una acidez eléctrica, de lima y manzana verde.</p>
+          </article>
+        </div>
+        <figure class="uvas-foto duo" data-entrar>
+          <tefra-foto nombre="zoco-detalle" anchos="800,1400" w="3216" h="2144" alt="Muro de piedra volcánica de un zoco junto a una cepa joven sobre el picón" sizes="(min-width: 900px) 42vw, 100vw"></tefra-foto>
+          <figcaption>Zoco de piedra basáltica, La Geria</figcaption>
+        </figure>
+        <p class="afirmacion uvas-nota" data-entrar>La filoxera nunca llegó a Lanzarote: muchas cepas crecen sobre sus propias raíces desde hace más de un siglo.</p>
+      </div>
+    </section>
+
+    <!-- B05b · Los más pedidos -->
+    <section class="top" id="favoritos" aria-labelledby="top-titulo" data-top>
+      <div class="top-escena" data-top-escena>
+        <canvas class="top-lienzo" data-top-lienzo aria-hidden="true"></canvas>
+        <div class="top-zona" data-top-zona aria-hidden="true"></div>
+        <div class="top-cabeza">
+          <h2 class="top-titulo" id="top-titulo">Los más pedidos</h2>
+          <p class="top-intro">Si no sabes por dónde empezar, empieza por los tres que más salen de la finca.</p>
+        </div>
+        <div class="top-sello" aria-hidden="true">
+          <svg viewBox="0 0 120 120" data-top-giro><defs><path id="top-circulo" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#top-circulo" textLength="286">LOS MÁS PEDIDOS · TEFRA · LANZAROTE ·</textPath></text></svg>
+          <svg class="top-sello-hoyo" viewBox="0 0 40 40"><path d="M8 28a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="20" cy="27" r="3.4"/></svg>
+        </div>
+        <ol class="top-lista">
+<!--TOP-->
+        </ol>
+        <nav class="top-nav" aria-label="Elegir vino">
+          <ol class="top-pestanas">
+<!--TOP-PESTANAS-->
+          </ol>
+          <div class="top-flechas">
+            <button type="button" class="top-flecha" data-top-paso="-1" aria-label="Vino anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+            <button type="button" class="top-flecha" data-top-paso="1" aria-label="Vino siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- B06 · Tienda -->
+    <section class="vinos" id="vinos" aria-labelledby="vinos-titulo">
+      <div class="vinos-cabeza">
+        <h2 class="vinos-titulo" id="vinos-titulo" data-encender>Los vinos</h2>
+        <p class="vinos-intro"><!--NUM--> referencias de la finca: vinos jóvenes, de parcela, dulces, espumoso, lotes de regalo y experiencias. Envío en 48-72 horas a la península y Baleares.</p>
+        <p class="vinos-saltar">Más abajo: <a href="#visitas">Visitas a la finca</a> <a href="#club">Club Ceniza</a></p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar la tienda" data-filtros>
+        <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-filtro="blancos" aria-pressed="false">Blancos</button>
+        <button type="button" class="filtro" data-filtro="tintos" aria-pressed="false">Tintos</button>
+        <button type="button" class="filtro" data-filtro="rosados" aria-pressed="false">Rosado y naranja</button>
+        <button type="button" class="filtro" data-filtro="dulces" aria-pressed="false">Dulces y espumoso</button>
+        <button type="button" class="filtro" data-filtro="regalo" aria-pressed="false">Lotes y regalo</button>
+        <button type="button" class="filtro" data-filtro="experiencias" aria-pressed="false">Experiencias</button>
+      </div>
+      <p class="oculto" aria-live="polite" data-filtro-anuncio></p>
+      <ul class="rejilla" data-rejilla>
+<!--TIENDA-->
+      </ul>
+    </section>
+
+    <!-- B07 · Visitas -->
+    <section class="visitas" id="visitas" aria-labelledby="visitas-titulo">
+      <figure class="visitas-foto duo duo-tarde" data-entrar>
+        <tefra-foto nombre="geria-atardecer" anchos="800,1400" w="2091" h="1519" alt="Hoyos y muros de piedra de La Geria con la luz rojiza del final de la tarde" sizes="(min-width: 900px) 55vw, 100vw"></tefra-foto>
+      </figure>
+      <div class="visitas-texto">
+        <h2 class="visitas-titulo" id="visitas-titulo" data-encender>Ven a bajar a un hoyo</h2>
+        <p class="vivo" data-vivo>Visitas de martes a sábado a las 11:00 y a las 17:00, hora de Canarias.</p>
+        <ul class="experiencias">
+          <li class="experiencia">
+            <div><h3>Visita y cata en la finca</h3><p>90 minutos entre zocos, bajada a un hoyo y cuatro vinos con queso de la isla.</p></div>
+            <p class="experiencia-precio">25 €<span> por persona</span></p>
+            <button class="btn btn-fantasma" type="button" data-anadir="exp-vi" aria-label="Reservar la visita y cata en la finca">Reservar</button>
+          </li>
+          <li class="experiencia">
+            <div><h3>Cata al atardecer en el hoyo</h3><p>Cinco vinos, uno de ellos de parcela, mientras el sol cae detrás de las montañas de fuego. Ocho personas como máximo.</p></div>
+            <p class="experiencia-precio">45 €<span> por persona</span></p>
+            <button class="btn btn-fantasma" type="button" data-anadir="exp-at" aria-label="Reservar la cata al atardecer">Reservar</button>
+          </li>
+          <li class="experiencia">
+            <div><h3>Vendimia con nosotros</h3><p>Una mañana de julio o agosto, la vendimia más temprana de Europa, con almuerzo en la finca.</p></div>
+            <p class="experiencia-precio">75 €<span> por persona</span></p>
+            <button class="btn btn-fantasma" type="button" data-anadir="exp-ve" aria-label="Reservar la vendimia">Reservar</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- B08 · Club y cierre -->
+    <section class="club" id="club" aria-labelledby="club-titulo">
+      <div class="club-texto">
+        <h2 class="club-titulo" id="club-titulo" data-encender>Club Ceniza</h2>
+        <p class="afirmacion">Tres botellas cada trimestre, una de ellas de una partida pequeña que no se vende en la tienda. Envío gratis y prioridad en las ediciones limitadas.</p>
+        <div class="club-accion">
+          <button class="btn btn-accion" type="button" data-anadir="clu-ce">Unirme al club · 49 € por envío</button>
+          <p class="club-nota">Sin permanencia: cancelas cuando quieras.</p>
+        </div>
+      </div>
+      <figure class="club-foto duo" data-entrar>
+        <tefra-foto nombre="montanas-niebla" anchos="800,1400" w="3840" h="2880" alt="Conos volcánicos de Timanfaya bajo la niebla" sizes="(min-width: 900px) 40vw, 100vw"></tefra-foto>
+        <figcaption>Montañas de fuego con niebla</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-marca" aria-hidden="true" data-pie-marca></div>
+    <div class="pie-columnas">
+      <div>
+        <h2 class="pie-titulo">Tefra</h2>
+        <p>Bodega volcánica · Lanzarote, Islas Canarias</p>
+        <p><a href="mailto:hola@tefra.example?subject=Consulta%20desde%20la%20web">hola@tefra.example</a></p>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Comprar</h2>
+        <p><a href="#vinos">La tienda</a> · <a href="#visitas">Visitas</a> · <a href="#club">Club Ceniza</a></p>
+        <p><button class="enlace" type="button" data-abrir-asistente="">Asistente de compras (IA)</button></p>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Aviso</h2>
+        <p>Venta solo a mayores de 18 años. Bebe con moderación.</p>
+        <p><strong>Proyecto de demostración:</strong> la bodega, los vinos, los precios y el stock son ficticios. No se procesa ningún pago.</p>
+      </div>
+    </div>
+    <p class="pie-creditos">Fotografías de Lanzarote (en gris y duotono) vía Wikimedia Commons: «La Geria, Lanzarote, Canary Islands» de Tamara Kulikova (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>) · «Timanfaya National Park landscape» de MiljenkoSuljic (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>) · «Lanzarote's Vineyards» y «Lanzarote's Vineyard region, La Geria» de Paul Stephenson (<a href="https://creativecommons.org/licenses/by/2.0/deed.es">CC BY 2.0</a>) · «December Vines Colors La Geria» de pictures Jettcom (<a href="https://creativecommons.org/licenses/by/3.0/deed.es">CC BY 3.0</a>) · «Montañas del Fuego, Timanfaya national park on a foggy rainy day» de Norbert Nagel (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es">CC BY-SA 3.0</a>). Las versiones teñidas y los recortes en color de las fichas de experiencias se comparten con la misma licencia. Fotos de las botellas, los lotes y los accesorios: imágenes generadas con IA (Gemini) para esta demo; no son productos reales.</p>
+  </footer>
+
+  <asistente-compras placeholder="Cuéntame qué buscas: una cena, un regalo, un capricho…"></asistente-compras>
+  <div class="aviso-carrito" role="status" aria-live="polite" data-aviso-carrito hidden></div>
+
+  <dialog class="ficha" data-ficha-dialogo aria-labelledby="ficha-nombre">
+    <div class="ficha-img" data-ficha-img></div>
+    <div class="ficha-cuerpo">
+      <button class="ficha-cerrar" type="button" data-ficha-cerrar aria-label="Cerrar la ficha">Cerrar</button>
+      <h2 class="ficha-nombre" id="ficha-nombre" data-ficha-nombre></h2>
+      <p class="ficha-estilo" data-ficha-estilo></p>
+      <p class="ficha-desc" data-ficha-desc></p>
+      <dl class="ficha-datos" data-ficha-datos></dl>
+      <div class="ficha-pie">
+        <p class="ficha-precio" data-ficha-precio></p>
+        <button class="btn btn-accion" type="button" data-ficha-anadir>Añadir al carrito</button>
+      </div>
+      <button class="enlace" type="button" data-ficha-preguntar>¿Con qué lo tomo? Pregúntale al asistente</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

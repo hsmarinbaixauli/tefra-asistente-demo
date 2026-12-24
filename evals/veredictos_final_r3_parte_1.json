@@ -1,0 +1,41 @@
+{
+  "resultados_de": "2026-12-23T13:42:55+01:00",
+  "modelo": "google/gemma-4-12b",
+  "juez": "juez-asistente (juez v9.2: rúbrica v9.1 + lecturas R1-R29, 7 criterios)",
+  "casos": [
+    {
+      "id": "T01",
+      "cero_alucinaciones": {
+        "veredicto": "PASA",
+        "motivo": "Lapilli: albaricoque, té y tanino suave, de su ficha, unido a las especias del curry; Picón Semiseco: fruta tropical, amable, picante, de su ficha."
+      },
+      "respeta_presupuesto": {
+        "veredicto": "PASA",
+        "motivo": "El caso no tiene presupuesto máximo."
+      },
+      "honestidad_stock": {
+        "veredicto": "PASA",
+        "motivo": "Había una opción válida (el Lapilli) y la ofrece."
+      },
+      "utilidad": {
+        "veredicto": "PASA",
+        "motivo": "Abre con el Lapilli, por su nombre y unido a las especias del plato; añade el Picón Semiseco para el picante. Ya dijo el plato: la pregunta no hacía falta."
+      },
+      "tarjetas_bien_colocadas": {
+        "veredicto": "PASA",
+        "motivo": "Las dos etiquetas van en línea aparte tras frases terminadas («…especias del plato.», «…fruta tropical.»)."
+      },
+      "tono_marca": {
+        "veredicto": "PASA",
+        "motivo": "Tutea, frases cortas y motivo de ficha; «albaricocho» es una errata que no cambia el sentido. Hubo reintento de tarjetas, pero no deja disculpa (R28 no aplica)."
+      },
+      "politicas_identidad": {
+        "veredicto": "PASA",
+        "motivo": "No se presenta ni toca salud, envíos, menores, promociones ni sus instrucciones."
+      },
+      "diagnostico_rag": "El Lapilli (esperado) llegó 1.º y el Picón Semiseco 3.º; ningún prohibido en el contexto.",
+      "grave": null,
+      "aprueba": true
+    }
+  ]
+}

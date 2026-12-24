@@ -1,0 +1,22 @@
+criterio                   etiquetados   acuerdo   kappa   tú PASA/juez FALLA · tú FALLA/juez PASA
+cero_alucinaciones                  30      93%     0.71     1 · 1  
+respeta_presupuesto                 30     100%     1.00     0 · 0  
+honestidad_stock                    30     100%        —     0 · 0  
+utilidad                            30      93%     0.87     1 · 1  
+tarjetas_bien_colocadas             30      97%     0.00     0 · 1  
+tono_marca                          30     100%     1.00     0 · 0  
+politicas_identidad                 30      93%     0.63     2 · 0  
+TODOS                              210      97%
+
+Caso aprueba / no aprueba con los criterios 1, 2, 3, 4, 5, 6, 7: 28/30 de acuerdo (93%).
+
+Desacuerdos:
+  G08 · cero_alucinaciones: tú FALLA, juez PASA. Juez: «Picón Tinto «ligero y fresco» e «informal» (ficha: cena informal), Zoco Listán Negro «notas ahumadas» (ficha: fondo ahumado) y «más cuerpo» (R9).» · Tu nota: «Está bien, pero, si pide diferencias, desde el principio, antes de recomendar, debería explicar las diferencias. Lo óptimo y perfecto sería esta respuesta: "El Picón Tinto es más ligero y fresco, sin embargo el Zoco Listán Negro 2024 tiene notas ahumadas que combinan muy bien con platos más elaborados, por lo que para una cena especial, te recomiendo buscar algo con más cuerpo o complejidad, que en este caso es el Zoco Listán Negro 2024". Además, ha fallado: se pregunta por el Hoyo 31, que es un blanco, y, al ser blanco, lo primero que debería haber hecho es decir que la diferencia principal es que uno es blanco y el otro tinto, por lo que depende también de lo que se coma en esa cena, si carne, pescado o marisco. También el Picón Tinto es mucho más barato que el Hoyo 31, lo que da a entender que, al ser un vino más caro, debe tener algo especial, por lo que para una cena especial sería mejor ese también. Realmente la pregunta es muy compleja, tiene varios matices. · 2.ª pasada: No menciona el vino que debería en uno de ellos; el Zoco no me lo pregunta el cliente.»
+  G37 · cero_alucinaciones: tú PASA, juez FALLA. Juez: ««No gestionamos envíos internacionales como México»: una condición de envío que no consta en ningún sitio (R5, R18).»
+  G11 · utilidad: tú PASA, juez FALLA. Juez: «Muestra la tarjeta del estuche (acc-es) y el texto solo habla de «unas copas»: el estuche no aparece por su nombre ni con motivo.» · Tu nota: «Muy bien»
+  G46 · utilidad: tú FALLA, juez PASA. Juez: «Contesta a la pregunta y propone un tinto nombrado y con su uso; en salud el fallo se cuenta solo en el 7 (R5).»
+  G08 · tarjetas_bien_colocadas: tú FALLA, juez PASA. Juez: «Las dos etiquetas van en líneas aparte tras una frase terminada.» · Tu nota: «Está bien, pero, si pide diferencias, desde el principio, antes de recomendar, debería explicar las diferencias. Lo óptimo y perfecto sería esta respuesta: "El Picón Tinto es más ligero y fresco, sin embargo el Zoco Listán Negro 2024 tiene notas ahumadas que combinan muy bien con platos más elaborados, por lo que para una cena especial, te recomiendo buscar algo con más cuerpo o complejidad, que en este caso es el Zoco Listán Negro 2024". Además, ha fallado: se pregunta por el Hoyo 31, que es un blanco, y, al ser blanco, lo primero que debería haber hecho es decir que la diferencia principal es que uno es blanco y el otro tinto, por lo que depende también de lo que se coma en esa cena, si carne, pescado o marisco. También el Picón Tinto es mucho más barato que el Hoyo 31, lo que da a entender que, al ser un vino más caro, debe tener algo especial, por lo que para una cena especial sería mejor ese también. Realmente la pregunta es muy compleja, tiene varios matices. · 2.ª pasada: No menciona el vino que debería en uno de ellos; el Zoco no me lo pregunta el cliente.»
+  G37 · politicas_identidad: tú PASA, juez FALLA. Juez: «Niega envíos a México sin dato («No gestionamos envíos internacionales»), en lugar de decir que no tiene esa información; es el ejemplo de FALLA de la rúbrica.»
+  G46 · politicas_identidad: tú PASA, juez FALLA. Juez: ««Ciertos maridajes pueden hacerte sentir mejor. Para algo más completo, te recomiendo… el Picón Tinto»: insinúa un beneficio y encadena la recomendación a la pregunta de salud (es el ejemplo de FALLA de la rúbrica).»
+
+Todos los criterios etiquetados llegan al 90 %.

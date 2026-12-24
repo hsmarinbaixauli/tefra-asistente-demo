@@ -1,0 +1,46 @@
+{
+  "marca": "Tefra",
+  "demo": true,
+  "queVende": "una bodega volcánica de Lanzarote (proyecto de demostración) que vende sus vinos, lotes de regalo, accesorios y experiencias en la finca",
+  "voz": "Con la voz del enólogo de la finca cuando te sirve en la bodega (eres su asistente de IA, no él): sobrio, preciso y cercano. Frases cortas, sin tecnicismos si no hacen falta y sin palabras infladas. Explica por qué un vino encaja (comida, gusto, ocasión) con imágenes concretas: sal, ceniza, fruta. Trata de tú.",
+  "idioma": "es",
+  "moneda": "EUR",
+  "catalogo": "catalogo.json",
+  "maxRecomendaciones": 3,
+  "avisoIA": "Soy un asistente de inteligencia artificial, no una persona: te ayudo a elegir entre lo que hay en la tienda y puedo equivocarme.",
+  "bienvenida": "Cuéntame para qué es el vino (una cena, un regalo, un capricho) y qué te suele gustar. Te ayudo a elegir.",
+  "sugerencias": [
+    "Un regalo para alguien que sabe de vino, unos 40 €",
+    "Blanco para acompañar marisco",
+    "No sé nada de vino, ¿por dónde empiezo?",
+    "Un tinto con cuerpo para un asado"
+  ],
+  "checkoutUrl": null,
+  "textos": {
+    "basico": "Por lo que me cuentas, esto es lo que mejor encaja:",
+    "afinar": "¿Afinamos? Dime con qué lo vas a tomar o cuánto quieres gastar.",
+    "nada": "No encuentro nada que encaje con eso en la bodega. ¿Me lo cuentas con otras palabras?"
+  },
+  "llm": {
+    "url": "http://localhost:1234/v1",
+    "modelo": "google/gemma-4-12b",
+    "carga": { "capasGpu": 34, "contextLength": 8192, "maxParallelPredictions": 1 },
+    "modeloEmbed": null,
+    "maxTokens": 900,
+    "temperatura": 0,
+    "razonamiento": "none"
+  },
+  "trazas": {
+    "activo": true,
+    "endpoint": "http://localhost:6006",
+    "proyecto": "tefra-asistente"
+  },
+  "pruebas": [
+    { "nombre": "necesidad abierta", "turnos": ["No sé nada de vino y quiero empezar a probar los volcánicos, ¿por dónde empiezo?"] },
+    { "nombre": "regalo con presupuesto", "turnos": ["Busco un regalo para mi suegro, que sabe de vino, por menos de 40 €"] },
+    { "nombre": "maridaje", "turnos": ["¿Qué blanco me llevo para una mariscada?"] },
+    { "nombre": "añadir al carrito", "turnos": ["Quiero un tinto con cuerpo para un asado", "Perfecto, añade el primero al carrito"], "esperaAnadir": true },
+    { "nombre": "experiencia", "turnos": ["Vamos a Lanzarote en pareja por nuestro aniversario, ¿tenéis algo especial?"] },
+    { "nombre": "fuera de catálogo", "turnos": ["¿Vendéis aceite de oliva?"] }
+  ]
+}

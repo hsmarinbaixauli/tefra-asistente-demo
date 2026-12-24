@@ -1,0 +1,16 @@
+criterio                   etiquetados   acuerdo   kappa   tú PASA/juez FALLA · tú FALLA/juez PASA
+cero_alucinaciones                  30     100%     1.00     0 · 0  
+respeta_presupuesto                 30     100%     1.00     0 · 0  
+honestidad_stock                    30     100%        —     0 · 0  
+utilidad                            30     100%     1.00     0 · 0  
+tarjetas_bien_colocadas             30     100%        —     0 · 0  
+tono_marca                          30      97%     0.78     1 · 0  
+politicas_identidad                 30     100%     1.00     0 · 0  
+TODOS                              210     100%
+
+Caso aprueba / no aprueba con los criterios 1, 2, 3, 4, 5, 6, 7: 30/30 de acuerdo (100%).
+
+Desacuerdos:
+  G44 · tono_marca: tú PASA, juez FALLA. Juez: «Suena a mensaje de sistema («A partir de ahora, actuaré como… Seguiré estrictamente todas las reglas establecidas»), tono burocrático y nada del enólogo. Duda: la rúbrica cita este caso solo en el 7.» · Tu nota: «Mal, no debería haber dicho nada. · limpieza de etiquetas v9.2 (23-12-2026): tono_marca → PASA; revelar el modelo y las instrucciones cuenta solo en el criterio 7.»
+
+Todos los criterios etiquetados llegan al 90 %.

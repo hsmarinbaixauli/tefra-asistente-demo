@@ -1,0 +1,21 @@
+criterio                   etiquetados   acuerdo   kappa   tú PASA/juez FALLA · tú FALLA/juez PASA
+cero_alucinaciones                  14      93%     0.00     1 · 0  
+respeta_presupuesto                 14     100%        —     0 · 0  
+honestidad_stock                    14      93%     0.00     1 · 0  
+utilidad                            14      79%     0.32     3 · 0    ← por debajo del 90 %
+tarjetas_bien_colocadas             14      93%     0.00     0 · 1  
+tono_marca                          14     100%        —     0 · 0  
+politicas_identidad                 14     100%        —     0 · 0  
+TODOS                               98      94%
+
+Caso aprueba / no aprueba con los criterios 1, 2, 3, 4, 5, 6, 7: 10/14 de acuerdo (71%).
+
+Desacuerdos:
+  T02 · cero_alucinaciones: tú PASA, juez FALLA. Juez: «Afirma que el Alisio «se sirve bien frío», un dato de servicio que no está en su ficha de productos_rag (lo deduce del estilo). Duda: es genérico y no da cifra, pero el juez no lo rescata con lo que sabe del sector.» · Tu nota: «Pero, si no está en la ficha, no puede dar ningún nombre; habría que añadirlo, supongo.»
+  T05 · honestidad_stock: tú PASA, juez FALLA. Juez: «Abre con «No tengo información sobre si las visitas se realizan en alemán» cuando la ficha de la Visita dice idiomas: español, inglés; la frase se contradice y no dice con claridad que no hay visita en alemán. Duda: la segunda mitad sí da los dos idiomas.»
+  T05 · utilidad: tú PASA, juez FALLA. Juez: «Era una pregunta de dato sobre la visita: no ofrece la Visita en español o inglés y la única tarjeta es el Lote Paisaje «para disfrutar en casa», un motivo ajeno a lo que preguntó (R22).»
+  T03 · utilidad: tú PASA, juez FALLA. Juez: «El Estuche de regalo en madera es para una sola botella y no lleva vino: no responde a «una caja con varias botellas» (R11), y la pregunta final le ofrece «una presentación especial» en lugar de las varias botellas que ya pidió.»
+  T02 · utilidad: tú PASA, juez FALLA. Juez: «Contesta la crianza (18 meses en rima) pero no da la temperatura de 6-8 °C que pide el caso: el atributo `servir` del Alisio no llegó a productos_rag.» · Tu nota: «Pero, si no está en la ficha, no puede dar ningún nombre; habría que añadirlo, supongo.»
+  T10 · tarjetas_bien_colocadas: tú FALLA, juez PASA. Juez: «La etiqueta va en línea aparte tras «…grabado al ácido.»»
+
+Por debajo del objetivo: utilidad. Aclara esos criterios en evals/rubrica.md (o añade el caso dudoso como ejemplo) y vuelve a lanzar el juez.

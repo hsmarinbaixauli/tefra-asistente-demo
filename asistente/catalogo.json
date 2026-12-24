@@ -1,0 +1,1144 @@
+{
+ "_nota": "Catálogo de DEMOSTRACIÓN de una bodega ficticia (Tefra, Lanzarote). Marca, vinos, precios y stock inventados. Las uvas y el paisaje de la isla son reales. Campos obligatorios: id, nombre, categoria, precio.",
+ "demo": true,
+ "productos": [
+  {
+   "id": "pic-bl",
+   "demo": true,
+   "linea": "Picón",
+   "nombre": "Picón Blanco 2025",
+   "categoria": "Vino blanco",
+   "precio": 13.5,
+   "stock": 120,
+   "resumen": "Malvasía Volcánica y Listán Blanco. Joven, salino y con fruta blanca. El blanco de diario de la casa.",
+   "descripcion": "Uva de hoyos jóvenes del llano. Fermenta en acero a baja temperatura y se embotella en primavera. Huele a pera, flor blanca y piedra mojada; en boca es fresco, con un final salino que pide otro trago.",
+   "etiquetas": [
+    "blanco",
+    "joven",
+    "fresco",
+    "salino",
+    "aperitivo",
+    "diario",
+    "facil"
+   ],
+   "usos": [
+    "aperitivo",
+    "pescado a la plancha",
+    "ensaladas",
+    "papas arrugadas con mojo",
+    "terraza",
+    "verano"
+   ],
+   "paraQuien": "quien empieza con los vinos volcánicos o busca un blanco fresco y fácil para cada día",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica",
+     "Listán Blanco"
+    ],
+    "estilo": "blanco joven seco",
+    "añada": 2025,
+    "crianza": "sin crianza, acero inoxidable",
+    "alcohol": "12,5 %",
+    "volumen": "75 cl",
+    "servir": "8-10 °C",
+    "notas": [
+     "pera",
+     "flor blanca",
+     "piedra mojada",
+     "sal"
+    ]
+   },
+   "imagen": "/assets/botellas/pic-bl.webp"
+  },
+  {
+   "id": "pic-ti",
+   "demo": true,
+   "linea": "Picón",
+   "nombre": "Picón Tinto 2025",
+   "categoria": "Vino tinto",
+   "precio": 14.5,
+   "stock": 95,
+   "resumen": "Listán Negro joven, ligero y jugoso. Fruta roja y pimienta, para beber algo fresco.",
+   "descripcion": "Listán Negro despalillado y fermentado con levadura propia. Sin madera. Es un tinto atlántico, de color rubí claro, con cereza ácida, pimienta blanca y un tanino muy fino.",
+   "etiquetas": [
+    "tinto",
+    "joven",
+    "ligero",
+    "fruta roja",
+    "fresco",
+    "diario",
+    "sin madera"
+   ],
+   "usos": [
+    "carnes blancas",
+    "pasta",
+    "embutidos",
+    "atún",
+    "cena informal",
+    "pizza"
+   ],
+   "paraQuien": "a quien le gustan los tintos ligeros y frescos, no los potentes con mucha madera",
+   "atributos": {
+    "uva": [
+     "Listán Negro"
+    ],
+    "estilo": "tinto joven",
+    "añada": 2025,
+    "crianza": "sin madera",
+    "alcohol": "13 %",
+    "volumen": "75 cl",
+    "servir": "13-14 °C",
+    "notas": [
+     "cereza ácida",
+     "pimienta blanca",
+     "violeta"
+    ]
+   },
+   "imagen": "/assets/botellas/pic-ti.webp"
+  },
+  {
+   "id": "pic-ro",
+   "demo": true,
+   "linea": "Picón",
+   "nombre": "Picón Rosado 2025",
+   "categoria": "Vino rosado",
+   "precio": 13.9,
+   "stock": 80,
+   "resumen": "Rosado pálido de Listán Negro, seco y salino. Fresa ácida y pomelo.",
+   "descripcion": "Prensado directo de Listán Negro, con un contacto muy breve con la piel. Color piel de cebolla, aroma de fresa ácida y pomelo, boca seca y vibrante.",
+   "etiquetas": [
+    "rosado",
+    "palido",
+    "seco",
+    "verano",
+    "aperitivo",
+    "fresco"
+   ],
+   "usos": [
+    "aperitivo",
+    "arroces",
+    "sushi",
+    "ensaladas",
+    "verano",
+    "picnic"
+   ],
+   "paraQuien": "quien busca un rosado seco y elegante, nada dulce",
+   "atributos": {
+    "uva": [
+     "Listán Negro"
+    ],
+    "estilo": "rosado seco",
+    "añada": 2025,
+    "crianza": "sin crianza",
+    "alcohol": "12,5 %",
+    "volumen": "75 cl",
+    "servir": "8-10 °C",
+    "notas": [
+     "fresa ácida",
+     "pomelo",
+     "sal"
+    ]
+   },
+   "imagen": "/assets/botellas/pic-ro.webp"
+  },
+  {
+   "id": "pic-se",
+   "demo": true,
+   "linea": "Picón",
+   "nombre": "Picón Semiseco 2025",
+   "categoria": "Vino blanco",
+   "precio": 13.9,
+   "stock": 60,
+   "resumen": "Malvasía Volcánica con un punto de dulzor. Fruta tropical, fácil y amable.",
+   "descripcion": "Paramos la fermentación para dejar un poco de azúcar natural de la uva. Huele a melocotón y fruta de la pasión; en boca es suave, con la acidez justa para que no empalague.",
+   "etiquetas": [
+    "blanco",
+    "semiseco",
+    "afrutado",
+    "suave",
+    "dulzor ligero",
+    "facil"
+   ],
+   "usos": [
+    "aperitivo",
+    "cocina asiática",
+    "picante",
+    "queso fresco",
+    "sobremesa"
+   ],
+   "paraQuien": "quien prefiere los blancos con un toque dulce o no suele beber vino",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica"
+    ],
+    "estilo": "blanco semiseco",
+    "añada": 2025,
+    "crianza": "sin crianza",
+    "alcohol": "11,5 %",
+    "volumen": "75 cl",
+    "servir": "7-9 °C",
+    "notas": [
+     "melocotón",
+     "fruta de la pasión",
+     "miel ligera"
+    ]
+   },
+   "imagen": "/assets/botellas/pic-se.webp"
+  },
+  {
+   "id": "zoc-mv",
+   "demo": true,
+   "linea": "Zoco",
+   "nombre": "Zoco Malvasía Volcánica 2024",
+   "categoria": "Vino blanco",
+   "precio": 19.9,
+   "stock": 140,
+   "resumen": "Nuestro vino más querido. Malvasía seca de hoyos de la finca, con lías: hinojo, sal y textura.",
+   "descripcion": "Malvasía Volcánica de los hoyos de Finca El Hoyo Viejo. Seis meses sobre sus lías en depósito. Aroma de hinojo, flor de azahar y tiza; boca amplia, salina y larga. El vino que mejor explica la isla.",
+   "etiquetas": [
+    "blanco",
+    "malvasia",
+    "seco",
+    "salino",
+    "lias",
+    "emblematico",
+    "mas vendido",
+    "mineral"
+   ],
+   "usos": [
+    "pescado",
+    "marisco",
+    "queso majorero",
+    "cocina canaria",
+    "regalo",
+    "cena especial"
+   ],
+   "paraQuien": "quien quiere probar el vino que define Lanzarote; también un regalo seguro",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica"
+    ],
+    "estilo": "blanco seco con lías",
+    "añada": 2024,
+    "crianza": "6 meses sobre lías en depósito",
+    "alcohol": "13 %",
+    "volumen": "75 cl",
+    "servir": "10-11 °C",
+    "notas": [
+     "hinojo",
+     "azahar",
+     "tiza",
+     "sal"
+    ]
+   },
+   "imagen": "/assets/botellas/zoc-mv.webp"
+  },
+  {
+   "id": "zoc-di",
+   "demo": true,
+   "linea": "Zoco",
+   "nombre": "Zoco Diego 2024",
+   "categoria": "Vino blanco",
+   "precio": 21.5,
+   "stock": 45,
+   "resumen": "Diego (Vijariego blanco), una uva casi perdida. Cítrico, tenso, de acidez eléctrica.",
+   "descripcion": "El Diego es una variedad antigua que solo sobrevive en algunos hoyos de la isla. Da un blanco de acidez muy viva, con lima, manzana verde y hierba seca. Para quien busca rarezas.",
+   "etiquetas": [
+    "blanco",
+    "diego",
+    "vijariego",
+    "rareza",
+    "acido",
+    "citrico",
+    "variedad autoctona"
+   ],
+   "usos": [
+    "ostras",
+    "ceviche",
+    "pescado crudo",
+    "queso de cabra",
+    "aperitivo"
+   ],
+   "paraQuien": "el aficionado curioso que busca variedades autóctonas raras",
+   "atributos": {
+    "uva": [
+     "Diego (Vijariego blanco)"
+    ],
+    "estilo": "blanco seco",
+    "añada": 2024,
+    "crianza": "4 meses en fudre",
+    "alcohol": "12,5 %",
+    "volumen": "75 cl",
+    "servir": "9-11 °C",
+    "notas": [
+     "lima",
+     "manzana verde",
+     "hierba seca"
+    ]
+   },
+   "imagen": "/assets/botellas/zoc-di.webp"
+  },
+  {
+   "id": "zoc-ln",
+   "demo": true,
+   "linea": "Zoco",
+   "nombre": "Zoco Listán Negro 2024",
+   "categoria": "Vino tinto",
+   "precio": 22.9,
+   "stock": 70,
+   "resumen": "Listán Negro con 8 meses en barrica usada. Fruta roja, especias y un fondo ahumado.",
+   "descripcion": "Listán Negro de hoyos orientados al norte. Ocho meses en barricas de tercer uso para que la madera no tape la fruta. Frambuesa, pimienta negra y un fondo ahumado, como de piedra caliente.",
+   "etiquetas": [
+    "tinto",
+    "listan negro",
+    "barrica",
+    "crianza",
+    "especiado",
+    "ahumado",
+    "elegante"
+   ],
+   "usos": [
+    "carnes rojas",
+    "cabrito",
+    "setas",
+    "queso curado",
+    "barbacoa",
+    "cena especial"
+   ],
+   "paraQuien": "a quien le gustan los tintos con algo de crianza pero sin exceso de madera",
+   "atributos": {
+    "uva": [
+     "Listán Negro"
+    ],
+    "estilo": "tinto con crianza",
+    "añada": 2024,
+    "crianza": "8 meses en barrica usada de roble francés",
+    "alcohol": "13,5 %",
+    "volumen": "75 cl",
+    "servir": "15-16 °C",
+    "notas": [
+     "frambuesa",
+     "pimienta negra",
+     "ahumado"
+    ]
+   },
+   "imagen": "/assets/botellas/zoc-ln.webp"
+  },
+  {
+   "id": "hoy-31",
+   "demo": true,
+   "linea": "Hoyo",
+   "nombre": "Hoyo 31 · Malvasía 2023",
+   "categoria": "Vino blanco",
+   "precio": 34,
+   "stock": 30,
+   "resumen": "Un solo hoyo, el 31. Malvasía de cepas de 80 años con 10 meses de lías en barrica.",
+   "descripcion": "Vino de parcela: toda la uva sale de un único hoyo de cepas de unos 80 años. Fermenta y reposa diez meses en barrica de 500 litros. Profundo, con almendra, camomila, cera de abeja y una salinidad que no se acaba. 1.100 botellas.",
+   "etiquetas": [
+    "blanco",
+    "parcela",
+    "cepas viejas",
+    "barrica",
+    "complejo",
+    "edicion limitada",
+    "guarda"
+   ],
+   "usos": [
+    "pescado al horno",
+    "langosta",
+    "aves",
+    "queso curado",
+    "regalo de aficionado",
+    "guardar"
+   ],
+   "paraQuien": "el aficionado que quiere un gran blanco de guarda; un regalo para quien ya sabe de vino",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica"
+    ],
+    "estilo": "blanco de parcela con barrica",
+    "añada": 2023,
+    "crianza": "10 meses sobre lías en barrica de 500 l",
+    "alcohol": "13,5 %",
+    "volumen": "75 cl",
+    "servir": "11-12 °C",
+    "produccion": "1.100 botellas",
+    "guarda": "hasta 2033",
+    "notas": [
+     "almendra",
+     "camomila",
+     "cera",
+     "sal"
+    ]
+   },
+   "imagen": "/assets/botellas/hoy-31.webp"
+  },
+  {
+   "id": "hoy-07",
+   "demo": true,
+   "linea": "Hoyo",
+   "nombre": "Hoyo 7 · Listán Negro 2023",
+   "categoria": "Vino tinto",
+   "precio": 38,
+   "stock": 22,
+   "resumen": "Tinto de parcela criado en ánfora de barro. Fruta negra, tierra volcánica y tanino de seda.",
+   "descripcion": "Listán Negro de un hoyo profundo, el 7, donde la cepa casi no se ve desde fuera. Fermenta con raspón parcial y se cría doce meses en ánforas de barro. Mora, grafito, hierbas del monte y un tanino de seda. 900 botellas.",
+   "etiquetas": [
+    "tinto",
+    "parcela",
+    "anfora",
+    "complejo",
+    "edicion limitada",
+    "guarda",
+    "natural"
+   ],
+   "usos": [
+    "carnes de caza",
+    "cordero",
+    "guisos",
+    "queso curado",
+    "regalo de aficionado"
+   ],
+   "paraQuien": "a quien le gustan los tintos con personalidad y busca algo que no encuentra en la tienda de siempre",
+   "atributos": {
+    "uva": [
+     "Listán Negro"
+    ],
+    "estilo": "tinto de parcela en ánfora",
+    "añada": 2023,
+    "crianza": "12 meses en ánfora de barro",
+    "alcohol": "13,5 %",
+    "volumen": "75 cl",
+    "servir": "16 °C",
+    "produccion": "900 botellas",
+    "guarda": "hasta 2032",
+    "notas": [
+     "mora",
+     "grafito",
+     "monte bajo"
+    ]
+   },
+   "imagen": "/assets/botellas/hoy-07.webp"
+  },
+  {
+   "id": "hoy-vi",
+   "demo": true,
+   "linea": "Hoyo",
+   "nombre": "Hoyo Viejo · Diego pie franco 2023",
+   "categoria": "Vino blanco",
+   "precio": 46,
+   "stock": 0,
+   "resumen": "Diego de cepas prefiloxéricas en pie franco. 600 botellas. Agotado hasta la próxima añada.",
+   "descripcion": "La filoxera nunca llegó a Lanzarote: estas cepas de Diego crecen sobre sus propias raíces desde hace más de un siglo. Vinificación mínima, ocho meses en fudre. Tensión, flor seca y un final larguísimo.",
+   "etiquetas": [
+    "blanco",
+    "pie franco",
+    "prefiloxerico",
+    "rareza",
+    "edicion limitada",
+    "agotado"
+   ],
+   "usos": [
+    "marisco",
+    "pescado noble",
+    "colección"
+   ],
+   "paraQuien": "coleccionistas y amantes de las rarezas",
+   "atributos": {
+    "uva": [
+     "Diego (Vijariego blanco)"
+    ],
+    "estilo": "blanco de parcela",
+    "añada": 2023,
+    "crianza": "8 meses en fudre",
+    "alcohol": "13 %",
+    "volumen": "75 cl",
+    "servir": "11 °C",
+    "produccion": "600 botellas",
+    "notas": [
+     "flor seca",
+     "cítrico confitado",
+     "pedernal"
+    ]
+   },
+   "imagen": "/assets/botellas/hoy-vi.webp"
+  },
+  {
+   "id": "lap-or",
+   "demo": true,
+   "linea": "Lapilli",
+   "nombre": "Lapilli · Malvasía brisada 2024",
+   "categoria": "Vino naranja",
+   "precio": 27,
+   "stock": 36,
+   "resumen": "Vino naranja: Malvasía fermentada con sus pieles 3 semanas. Albaricoque, té y tanino suave.",
+   "descripcion": "Hacemos la Malvasía como si fuera un tinto: tres semanas con las pieles. Sale de color ámbar, con albaricoque seco, té negro, piel de naranja y un tanino ligero. Sin filtrar.",
+   "etiquetas": [
+    "naranja",
+    "brisado",
+    "orange wine",
+    "natural",
+    "sin filtrar",
+    "diferente"
+   ],
+   "usos": [
+    "cocina especiada",
+    "curry",
+    "cocina marroquí",
+    "quesos",
+    "verduras asadas"
+   ],
+   "paraQuien": "quien quiere probar algo distinto o ya bebe vinos naturales",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica"
+    ],
+    "estilo": "blanco con maceración (naranja)",
+    "añada": 2024,
+    "crianza": "3 semanas con pieles, 6 meses en tinaja",
+    "alcohol": "12,5 %",
+    "volumen": "75 cl",
+    "servir": "12-14 °C",
+    "notas": [
+     "albaricoque seco",
+     "té negro",
+     "piel de naranja"
+    ]
+   },
+   "imagen": "/assets/botellas/lap-or.webp"
+  },
+  {
+   "id": "bom-ti",
+   "demo": true,
+   "linea": "Bomba",
+   "nombre": "Bomba · Tintilla 2023",
+   "categoria": "Vino tinto",
+   "precio": 32,
+   "stock": 28,
+   "resumen": "Tintilla, la tinta más oscura de Canarias. Potente, con fruta negra y regaliz.",
+   "descripcion": "La tintilla es una variedad canaria de piel gruesa y color casi negro. Catorce meses en barrica nueva y usada. Es nuestro tinto con más cuerpo: mora madura, regaliz, cacao y tanino firme.",
+   "etiquetas": [
+    "tinto",
+    "tintilla",
+    "potente",
+    "cuerpo",
+    "barrica",
+    "intenso",
+    "guarda"
+   ],
+   "usos": [
+    "carnes rojas",
+    "chuletón",
+    "estofados",
+    "queso azul",
+    "invierno"
+   ],
+   "paraQuien": "a quien le gustan los tintos con cuerpo, potentes e intensos",
+   "atributos": {
+    "uva": [
+     "Tintilla"
+    ],
+    "estilo": "tinto con crianza, potente",
+    "añada": 2023,
+    "crianza": "14 meses en barrica",
+    "alcohol": "14 %",
+    "volumen": "75 cl",
+    "servir": "16-17 °C",
+    "notas": [
+     "mora madura",
+     "regaliz",
+     "cacao"
+    ]
+   },
+   "imagen": "/assets/botellas/bom-ti.webp"
+  },
+  {
+   "id": "ali-br",
+   "demo": true,
+   "linea": "Alisio",
+   "nombre": "Alisio · Espumoso Brut Nature",
+   "categoria": "Espumoso",
+   "precio": 28,
+   "stock": 48,
+   "resumen": "Espumoso de Malvasía por método tradicional, 18 meses en rima. Burbuja fina y muy seca.",
+   "descripcion": "Segunda fermentación en botella y dieciocho meses con sus lías antes del degüelle. Sin azúcar añadido. Burbuja fina, notas de pan tostado, limón y un final salino de brisa marina.",
+   "etiquetas": [
+    "espumoso",
+    "burbujas",
+    "brut nature",
+    "metodo tradicional",
+    "celebracion",
+    "seco"
+   ],
+   "usos": [
+    "celebración",
+    "aperitivo",
+    "brindis",
+    "marisco",
+    "fritos",
+    "navidad"
+   ],
+   "paraQuien": "para celebrar o como alternativa volcánica al cava y al champán",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica"
+    ],
+    "estilo": "espumoso brut nature, método tradicional",
+    "crianza": "18 meses en rima",
+    "alcohol": "12 %",
+    "volumen": "75 cl",
+    "servir": "6-8 °C",
+    "notas": [
+     "pan tostado",
+     "limón",
+     "brisa marina"
+    ]
+   },
+   "imagen": "/assets/botellas/ali-br.webp"
+  },
+  {
+   "id": "roc-mv",
+   "demo": true,
+   "linea": "Rocío",
+   "nombre": "Rocío · Malvasía naturalmente dulce",
+   "categoria": "Vino dulce",
+   "precio": 26,
+   "stock": 40,
+   "resumen": "Malvasía de vendimia tardía, pasificada en la cepa. Miel, orejón y acidez que limpia. 50 cl.",
+   "descripcion": "Dejamos la uva en la cepa hasta que el sol y el viento la pasifican. Sin alcohol añadido: todo el dulzor es de la uva. Miel de flores, orejón, naranja confitada y una acidez que limpia el paladar.",
+   "etiquetas": [
+    "dulce",
+    "postre",
+    "vendimia tardia",
+    "naturalmente dulce",
+    "malvasia"
+   ],
+   "usos": [
+    "postre",
+    "foie",
+    "queso azul",
+    "bizcocho",
+    "sobremesa",
+    "regalo"
+   ],
+   "paraQuien": "amantes de los vinos dulces o para acompañar postres y quesos",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica"
+    ],
+    "estilo": "dulce natural de vendimia tardía",
+    "añada": 2023,
+    "alcohol": "13 %",
+    "volumen": "50 cl",
+    "servir": "8-10 °C",
+    "notas": [
+     "miel",
+     "orejón",
+     "naranja confitada"
+    ]
+   },
+   "imagen": "/assets/botellas/roc-mv.webp"
+  },
+  {
+   "id": "roc-mo",
+   "demo": true,
+   "linea": "Rocío",
+   "nombre": "Rocío · Moscatel",
+   "categoria": "Vino dulce",
+   "precio": 24,
+   "stock": 35,
+   "resumen": "Moscatel de Alejandría dulce, muy aromático: uva fresca, azahar y mango. 50 cl.",
+   "descripcion": "Moscatel de hoyos costeros. Fermentación parada con frío para conservar el dulzor y el aroma de la uva. Azahar, uva fresca y mango. Más ligero y floral que el Rocío Malvasía.",
+   "etiquetas": [
+    "dulce",
+    "moscatel",
+    "aromatico",
+    "postre",
+    "floral"
+   ],
+   "usos": [
+    "postre",
+    "fruta",
+    "helado",
+    "tarta de queso",
+    "sobremesa"
+   ],
+   "paraQuien": "quien quiere un dulce ligero y muy aromático",
+   "atributos": {
+    "uva": [
+     "Moscatel de Alejandría"
+    ],
+    "estilo": "dulce",
+    "añada": 2024,
+    "alcohol": "12 %",
+    "volumen": "50 cl",
+    "servir": "6-8 °C",
+    "notas": [
+     "azahar",
+     "uva fresca",
+     "mango"
+    ]
+   },
+   "imagen": "/assets/botellas/roc-mo.webp"
+  },
+  {
+   "id": "mil-30",
+   "demo": true,
+   "linea": "1730",
+   "nombre": "1730 · Malvasía de cepas centenarias 2022",
+   "categoria": "Vino blanco",
+   "precio": 68,
+   "stock": 12,
+   "resumen": "Nuestro gran vino. Cepas de más de cien años, solo en añadas excepcionales. 480 botellas numeradas.",
+   "descripcion": "Lleva el año en que empezó la erupción que cubrió la isla de ceniza. Malvasía de cepas centenarias de los hoyos más antiguos de la finca, fermentada en barrica y criada dieciocho meses. Se elabora solo en añadas excepcionales. Botellas numeradas a mano.",
+   "etiquetas": [
+    "blanco",
+    "gran vino",
+    "cepas centenarias",
+    "edicion limitada",
+    "numerado",
+    "guarda",
+    "lujo",
+    "coleccion"
+   ],
+   "usos": [
+    "ocasión especial",
+    "regalo importante",
+    "colección",
+    "pescado noble",
+    "guardar"
+   ],
+   "paraQuien": "un regalo importante o el capricho de un coleccionista",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica"
+    ],
+    "estilo": "blanco de guarda",
+    "añada": 2022,
+    "crianza": "18 meses en barrica",
+    "alcohol": "13,5 %",
+    "volumen": "75 cl",
+    "servir": "12 °C",
+    "produccion": "480 botellas numeradas",
+    "guarda": "hasta 2040",
+    "notas": [
+     "fruta de hueso",
+     "jengibre",
+     "humo",
+     "yodo"
+    ]
+   },
+   "imagen": "/assets/botellas/mil-30.webp"
+  },
+  {
+   "id": "mag-mv",
+   "demo": true,
+   "linea": "Zoco",
+   "nombre": "Zoco Malvasía Volcánica · Magnum",
+   "categoria": "Magnum",
+   "precio": 44,
+   "stock": 18,
+   "resumen": "Nuestro Zoco Malvasía en botella de 1,5 litros, en caja de madera. Para mesas grandes.",
+   "descripcion": "El Zoco Malvasía Volcánica 2024 en formato magnum. En botella grande el vino evoluciona más despacio. Viene en caja de madera.",
+   "etiquetas": [
+    "magnum",
+    "1,5 litros",
+    "blanco",
+    "celebracion",
+    "mesa grande",
+    "regalo"
+   ],
+   "usos": [
+    "celebración",
+    "comida familiar",
+    "regalo",
+    "cena con amigos"
+   ],
+   "paraQuien": "para comidas con mucha gente o un regalo vistoso",
+   "atributos": {
+    "uva": [
+     "Malvasía Volcánica"
+    ],
+    "estilo": "blanco seco con lías",
+    "añada": 2024,
+    "volumen": "150 cl",
+    "servir": "10-11 °C"
+   },
+   "imagen": "/assets/botellas/mag-mv.webp"
+  },
+  {
+   "id": "mag-ln",
+   "demo": true,
+   "linea": "Zoco",
+   "nombre": "Zoco Listán Negro · Magnum",
+   "categoria": "Magnum",
+   "precio": 48,
+   "stock": 14,
+   "resumen": "Zoco Listán Negro en 1,5 litros con caja de madera. El tinto para la mesa de fiesta.",
+   "descripcion": "El Zoco Listán Negro 2024 en magnum, con caja de madera.",
+   "etiquetas": [
+    "magnum",
+    "1,5 litros",
+    "tinto",
+    "celebracion",
+    "mesa grande",
+    "regalo"
+   ],
+   "usos": [
+    "celebración",
+    "asado",
+    "comida familiar",
+    "regalo"
+   ],
+   "paraQuien": "para asados y comidas largas con mucha gente",
+   "atributos": {
+    "uva": [
+     "Listán Negro"
+    ],
+    "estilo": "tinto con crianza",
+    "añada": 2024,
+    "volumen": "150 cl",
+    "servir": "15-16 °C"
+   },
+   "imagen": "/assets/botellas/mag-ln.webp"
+  },
+  {
+   "id": "lot-de",
+   "demo": true,
+   "linea": "Lotes",
+   "nombre": "Lote Descubre",
+   "categoria": "Lote",
+   "precio": 38,
+   "stock": 50,
+   "resumen": "Tres botellas para empezar: Picón Blanco, Picón Rosado y Picón Tinto.",
+   "descripcion": "La puerta de entrada a los vinos volcánicos: un blanco, un rosado y un tinto jóvenes. Viene con una guía de cata impresa.",
+   "etiquetas": [
+    "lote",
+    "pack",
+    "3 botellas",
+    "iniciacion",
+    "regalo",
+    "variado"
+   ],
+   "usos": [
+    "regalo",
+    "descubrir",
+    "probar varios"
+   ],
+   "paraQuien": "quien quiere probar varios estilos o hacer un regalo sin arriesgar",
+   "atributos": {
+    "incluye": [
+     "Picón Blanco 2025",
+     "Picón Rosado 2025",
+     "Picón Tinto 2025"
+    ],
+    "botellas": 3,
+    "ahorro": "3,90 €"
+   },
+   "imagen": "/assets/botellas/lot-de.webp"
+  },
+  {
+   "id": "lot-pa",
+   "demo": true,
+   "linea": "Lotes",
+   "nombre": "Lote Paisaje",
+   "categoria": "Lote",
+   "precio": 59,
+   "stock": 32,
+   "resumen": "La línea Zoco completa: Malvasía Volcánica, Diego y Listán Negro.",
+   "descripcion": "Tres vinos de la finca para entender las tres uvas de la isla. En caja de cartón negro con la ilustración del viñedo visto desde arriba.",
+   "etiquetas": [
+    "lote",
+    "pack",
+    "3 botellas",
+    "regalo",
+    "variado",
+    "finca"
+   ],
+   "usos": [
+    "regalo",
+    "cata en casa",
+    "descubrir"
+   ],
+   "paraQuien": "un regalo con historia para alguien a quien le gusta el vino",
+   "atributos": {
+    "incluye": [
+     "Zoco Malvasía Volcánica 2024",
+     "Zoco Diego 2024",
+     "Zoco Listán Negro 2024"
+    ],
+    "botellas": 3,
+    "ahorro": "5,30 €"
+   },
+   "imagen": "/assets/botellas/lot-pa.webp"
+  },
+  {
+   "id": "lot-ho",
+   "demo": true,
+   "linea": "Lotes",
+   "nombre": "Caja Hoyos",
+   "categoria": "Lote",
+   "precio": 92,
+   "stock": 15,
+   "resumen": "Los dos vinos de parcela, Hoyo 31 y Hoyo 7, más el espumoso Alisio, en caja de madera.",
+   "descripcion": "Lo más especial de la bodega en una caja de madera de tea grabada: los dos vinos de parcela y el espumoso para abrir la cata.",
+   "etiquetas": [
+    "lote",
+    "caja de madera",
+    "regalo premium",
+    "parcela",
+    "aficionado"
+   ],
+   "usos": [
+    "regalo importante",
+    "aficionado",
+    "colección"
+   ],
+   "paraQuien": "un regalo importante para un buen aficionado",
+   "atributos": {
+    "incluye": [
+     "Hoyo 31 · Malvasía 2023",
+     "Hoyo 7 · Listán Negro 2023",
+     "Alisio · Espumoso Brut Nature"
+    ],
+    "botellas": 3,
+    "ahorro": "8,00 €"
+   },
+   "imagen": "/assets/botellas/lot-ho.webp"
+  },
+  {
+   "id": "lot-du",
+   "demo": true,
+   "linea": "Lotes",
+   "nombre": "Lote Sobremesa",
+   "categoria": "Lote",
+   "precio": 47,
+   "stock": 25,
+   "resumen": "Los dos dulces, Rocío Malvasía y Rocío Moscatel, para postres y quesos.",
+   "descripcion": "Dos medias botellas de dulce natural en estuche, con una tarjeta de maridajes con postres y quesos canarios.",
+   "etiquetas": [
+    "lote",
+    "dulce",
+    "postre",
+    "regalo",
+    "sobremesa"
+   ],
+   "usos": [
+    "postre",
+    "regalo",
+    "navidad",
+    "quesos"
+   ],
+   "paraQuien": "golosos y amantes de la sobremesa larga",
+   "atributos": {
+    "incluye": [
+     "Rocío · Malvasía naturalmente dulce",
+     "Rocío · Moscatel"
+    ],
+    "botellas": 2,
+    "ahorro": "3,00 €"
+   },
+   "imagen": "/assets/botellas/lot-du.webp"
+  },
+  {
+   "id": "acc-co",
+   "demo": true,
+   "linea": "Accesorios",
+   "nombre": "Pareja de copas Tefra",
+   "categoria": "Accesorio",
+   "precio": 24,
+   "stock": 60,
+   "resumen": "Dos copas de cristal soplado, finas y universales, con el logotipo grabado al ácido.",
+   "descripcion": "Copa universal de cristal fino, buena para blancos, tintos y espumosos. El logotipo va grabado en la base.",
+   "etiquetas": [
+    "copas",
+    "cristal",
+    "accesorio",
+    "regalo",
+    "complemento"
+   ],
+   "usos": [
+    "regalo",
+    "complemento",
+    "cata en casa"
+   ],
+   "paraQuien": "para completar un regalo o catar en casa",
+   "atributos": {
+    "material": "cristal soplado",
+    "unidades": 2,
+    "capacidad": "45 cl"
+   },
+   "imagen": "/assets/botellas/acc-co.webp"
+  },
+  {
+   "id": "acc-es",
+   "demo": true,
+   "linea": "Accesorios",
+   "nombre": "Estuche de regalo en madera",
+   "categoria": "Accesorio",
+   "precio": 9,
+   "stock": 100,
+   "resumen": "Estuche de madera para una botella de 75 cl, con tapa corredera y tarjeta escrita a mano.",
+   "descripcion": "Añádelo a cualquier botella y la enviamos ya preparada para regalar, con una tarjeta con tu mensaje escrito a mano.",
+   "etiquetas": [
+    "estuche",
+    "regalo",
+    "caja",
+    "envoltorio",
+    "complemento"
+   ],
+   "usos": [
+    "regalo",
+    "presentación"
+   ],
+   "paraQuien": "quien quiere enviar una botella lista para regalar",
+   "atributos": {
+    "material": "madera de pino",
+    "capacidad": "1 botella de 75 cl"
+   },
+   "imagen": "/assets/botellas/acc-es.webp"
+  },
+  {
+   "id": "exp-vi",
+   "demo": true,
+   "linea": "Experiencias",
+   "nombre": "Visita y cata en la finca",
+   "categoria": "Experiencia",
+   "precio": 25,
+   "stock": 200,
+   "resumen": "Paseo de 90 minutos entre hoyos y zocos y cata de cuatro vinos. Precio por persona.",
+   "descripcion": "Caminamos por el viñedo de ceniza, bajamos a un hoyo para ver la cepa de cerca y terminamos con cuatro vinos y queso de la isla en la bodega. De martes a sábado, a las 11:00 y a las 17:00. En español e inglés.",
+   "etiquetas": [
+    "experiencia",
+    "visita",
+    "cata",
+    "enoturismo",
+    "lanzarote",
+    "viaje"
+   ],
+   "usos": [
+    "viaje a Lanzarote",
+    "plan en pareja",
+    "regalo de experiencia"
+   ],
+   "paraQuien": "quien viaja a Lanzarote o quiere regalar una experiencia",
+   "atributos": {
+    "duracion": "90 minutos",
+    "incluye": [
+     "paseo por el viñedo",
+     "cata de 4 vinos",
+     "queso de la isla"
+    ],
+    "idiomas": [
+     "español",
+     "inglés"
+    ],
+    "precioPor": "persona"
+   },
+   "imagen": "/assets/botellas/exp-vi.webp"
+  },
+  {
+   "id": "exp-at",
+   "demo": true,
+   "linea": "Experiencias",
+   "nombre": "Cata al atardecer en el hoyo",
+   "categoria": "Experiencia",
+   "precio": 45,
+   "stock": 40,
+   "resumen": "Cata de cinco vinos dentro de un hoyo mientras cae el sol sobre Timanfaya. Precio por persona.",
+   "descripcion": "Grupos de ocho personas como máximo. Montamos una mesa dentro de uno de los hoyos grandes y catamos cinco vinos, incluido un vino de parcela, mientras se pone el sol detrás de las montañas de fuego. Con tapas de la isla.",
+   "etiquetas": [
+    "experiencia",
+    "atardecer",
+    "cata",
+    "romantico",
+    "premium",
+    "lanzarote"
+   ],
+   "usos": [
+    "plan en pareja",
+    "aniversario",
+    "regalo de experiencia",
+    "viaje a Lanzarote"
+   ],
+   "paraQuien": "parejas, aniversarios o un regalo de experiencia memorable",
+   "atributos": {
+    "duracion": "2 horas",
+    "incluye": [
+     "cata de 5 vinos",
+     "tapas de la isla"
+    ],
+    "grupo": "máximo 8 personas",
+    "precioPor": "persona"
+   },
+   "imagen": "/assets/botellas/exp-at.webp"
+  },
+  {
+   "id": "exp-ve",
+   "demo": true,
+   "linea": "Experiencias",
+   "nombre": "Vendimia con nosotros",
+   "categoria": "Experiencia",
+   "precio": 75,
+   "stock": 24,
+   "resumen": "Una mañana de vendimia en julio o agosto, la más temprana de Europa, con almuerzo en la finca.",
+   "descripcion": "En Lanzarote se vendimia antes que en ningún otro sitio de Europa. Te damos tijera y caja, vendimias con el equipo una mañana y comemos juntos en la finca. Te llevas una botella con tu nombre en la etiqueta.",
+   "etiquetas": [
+    "experiencia",
+    "vendimia",
+    "verano",
+    "actividad",
+    "lanzarote"
+   ],
+   "usos": [
+    "viaje a Lanzarote",
+    "regalo de experiencia",
+    "plan diferente"
+   ],
+   "paraQuien": "quien quiere vivir la vendimia de verdad",
+   "atributos": {
+    "temporada": "julio y agosto",
+    "duracion": "mañana completa",
+    "incluye": [
+     "vendimia",
+     "almuerzo",
+     "botella personalizada"
+    ],
+    "precioPor": "persona"
+   },
+   "imagen": "/assets/botellas/exp-ve.webp"
+  },
+  {
+   "id": "clu-ce",
+   "demo": true,
+   "linea": "Club",
+   "nombre": "Club Ceniza · suscripción trimestral",
+   "categoria": "Suscripción",
+   "precio": 49,
+   "stock": 999,
+   "resumen": "Tres botellas cada trimestre, una de ellas fuera de catálogo, con envío gratis. Cancela cuando quieras.",
+   "descripcion": "Cada tres meses te mandamos tres vinos elegidos por el enólogo, uno de ellos de una partida pequeña que no se vende en la tienda. Envío gratis y prioridad en las ediciones limitadas.",
+   "etiquetas": [
+    "suscripcion",
+    "club",
+    "trimestral",
+    "regalo",
+    "exclusivo",
+    "envio gratis"
+   ],
+   "usos": [
+    "regalo recurrente",
+    "descubrir",
+    "aficionado"
+   ],
+   "paraQuien": "quien quiere descubrir vinos nuevos sin pensar, o un regalo que dura todo el año",
+   "atributos": {
+    "frecuencia": "trimestral",
+    "botellas": 3,
+    "envio": "gratis",
+    "precioPor": "envío"
+   },
+   "imagen": "/assets/botellas/clu-ce.webp"
+  }
+ ]
+}

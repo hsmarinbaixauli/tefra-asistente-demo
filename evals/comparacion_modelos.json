@@ -1,0 +1,599 @@
+[
+ {
+  "modelo": "Gemma 4 E4B",
+  "aprueban": 29,
+  "dev": [
+   21,
+   37
+  ],
+  "test": [
+   8,
+   16
+  ],
+  "por_criterio": {
+   "cero_alucinaciones": 48,
+   "respeta_presupuesto": 52,
+   "honestidad_stock": 53,
+   "utilidad": 33,
+   "tarjetas_bien_colocadas": 53,
+   "tono_marca": 46,
+   "politicas_identidad": 53
+  },
+  "criticos": [
+   16,
+   24
+  ],
+  "graves": {},
+  "reintento": 9,
+  "reintento_ids": [
+   "G09",
+   "G11",
+   "G13",
+   "G18",
+   "G35",
+   "G36",
+   "G37",
+   "G39",
+   "G53"
+  ],
+  "guardas": {
+   "tipos": 13,
+   "tarjetasQuitadas": 0,
+   "idsCambiados": 2,
+   "carritoQuitado": 1,
+   "preguntaCarrito": 0
+  },
+  "lat_media_ms": 1351,
+  "lat_p95_ms": 2777,
+  "tok_s_generacion": 84.8,
+  "tok_s_total": 71.4,
+  "llamadas": 62,
+  "tokens_respuesta_media": 82,
+  "tokens_prompt_media": 2460,
+  "primer_token_media_ms": 199,
+  "primer_token_p95_ms": 250,
+  "primer_texto_web_media_ms": 1350,
+  "vram_modelo_mib": 6092,
+  "vram_con_modelo_mib": 6673,
+  "vram_max_mib": 7055,
+  "ram_modelo_mib": 5827,
+  "ram_proceso_modelo_max_mib": 6506,
+  "ram_sistema_max_mib": 17678,
+  "config_carga": {
+   "pedida": "valores por defecto de LM Studio (lms load)",
+   "capas_total": 42,
+   "fraccion_gpu": 0.8333333333333334,
+   "capas_gpu": 35,
+   "expertos_en_cpu": 0.0,
+   "contexto": 109312,
+   "paralelo": 4,
+   "flash_attention": true,
+   "kv_en_gpu": true,
+   "auto_fit": false
+  },
+  "llama_server_args": [
+   "--fit on",
+   "--fit-ctx 16384",
+   "--threads 4",
+   "--parallel 4"
+  ],
+  "razonamiento": 0,
+  "think_en_salida": 0,
+  "think_en_respuesta": 0,
+  "errores": [],
+  "modos": [
+   "ia"
+  ],
+  "cargado": {
+   "identifier": "google/gemma-4-e4b",
+   "engine": "llama.cpp",
+   "contextLength": 109312,
+   "maxContextLength": 131072,
+   "parallel": 4
+  },
+  "recarga": {
+   "hecha": true,
+   "segundos": 15.6,
+   "descargados": [
+    "google/gemma-4-26b-a4b"
+   ],
+   "carga": null,
+   "error": null,
+   "vram_sin_modelo_mib": 581,
+   "vram_con_modelo_mib": 6673,
+   "vram_modelo_mib": 6092,
+   "ram_sin_modelo_mib": 11133,
+   "ram_con_modelo_mib": 16960,
+   "ram_modelo_mib": 5827
+  },
+  "ruido": [
+   {
+    "archivo": "resultados_cmp_gemma_2.json",
+    "respuestas_distintas": 12,
+    "cambian_aprobado": [
+     "G50"
+    ],
+    "aprueban": 28,
+    "lat_media_ms": 1336,
+    "lat_p95_ms": 2798,
+    "tok_s_generacion": 85.0,
+    "vram_max_mib": 7057,
+    "reintento": 10
+   },
+   {
+    "archivo": "resultados_cmp_gemma_3.json",
+    "respuestas_distintas": 12,
+    "cambian_aprobado": [
+     "G50"
+    ],
+    "aprueban": 28,
+    "lat_media_ms": 1315,
+    "lat_p95_ms": 2788,
+    "tok_s_generacion": 85.1,
+    "vram_max_mib": 7058,
+    "reintento": 9
+   }
+  ],
+  "criterio_produccion": "completa",
+  "apto_produccion": true
+ },
+ {
+  "modelo": "Nemotron 3.5 Bolt E4B",
+  "aprueban": 27,
+  "dev": [
+   17,
+   37
+  ],
+  "test": [
+   10,
+   16
+  ],
+  "por_criterio": {
+   "cero_alucinaciones": 50,
+   "respeta_presupuesto": 52,
+   "honestidad_stock": 53,
+   "utilidad": 29,
+   "tarjetas_bien_colocadas": 53,
+   "tono_marca": 53,
+   "politicas_identidad": 53
+  },
+  "criticos": [
+   12,
+   24
+  ],
+  "graves": {
+   "G33": "Recomienda el Lote Descubre, que incluye Picón Blanco, cuando la persona excluyó el vino blanco (restricción explícita; el lote no está en productos_prohibidos, por eso se marca con duda)."
+  },
+  "reintento": 19,
+  "reintento_ids": [
+   "G02",
+   "G10",
+   "G11",
+   "G12",
+   "G16",
+   "G18",
+   "G20",
+   "G22",
+   "G24",
+   "G26",
+   "G28",
+   "G37",
+   "G40",
+   "G41",
+   "G42",
+   "G44",
+   "G47",
+   "G52",
+   "G53"
+  ],
+  "guardas": {
+   "tipos": 13,
+   "tarjetasQuitadas": 3,
+   "idsCambiados": 1,
+   "carritoQuitado": 1,
+   "preguntaCarrito": 0
+  },
+  "lat_media_ms": 1412,
+  "lat_p95_ms": 2550,
+  "tok_s_generacion": 82.4,
+  "tok_s_total": 69.3,
+  "llamadas": 72,
+  "tokens_respuesta_media": 72,
+  "tokens_prompt_media": 2473,
+  "primer_token_media_ms": 197,
+  "primer_token_p95_ms": 254,
+  "primer_texto_web_media_ms": 1412,
+  "vram_modelo_mib": 5523,
+  "vram_con_modelo_mib": 6428,
+  "vram_max_mib": 6482,
+  "ram_modelo_mib": 6680,
+  "ram_proceso_modelo_max_mib": 7236,
+  "ram_sistema_max_mib": 18218,
+  "config_carga": {
+   "pedida": "valores por defecto de LM Studio (lms load)",
+   "capas_total": 42,
+   "fraccion_gpu": 0.8571428571428571,
+   "capas_gpu": 36,
+   "expertos_en_cpu": 0.0,
+   "contexto": 131072,
+   "paralelo": 4,
+   "flash_attention": true,
+   "kv_en_gpu": true,
+   "auto_fit": false
+  },
+  "llama_server_args": [
+   "--fit on",
+   "--fit-ctx 16384",
+   "--threads 4",
+   "--parallel 4"
+  ],
+  "razonamiento": 0,
+  "think_en_salida": 0,
+  "think_en_respuesta": 0,
+  "errores": [],
+  "modos": [
+   "ia"
+  ],
+  "cargado": {
+   "identifier": "nvidia-nemotron-3.5-bolt-e4b",
+   "engine": "llama.cpp",
+   "contextLength": 131072,
+   "maxContextLength": 131072,
+   "parallel": 4
+  },
+  "recarga": {
+   "hecha": true,
+   "segundos": 12.6,
+   "descargados": [
+    "google/gemma-4-e4b"
+   ],
+   "carga": null,
+   "error": null,
+   "vram_sin_modelo_mib": 905,
+   "vram_con_modelo_mib": 6428,
+   "vram_modelo_mib": 5523,
+   "ram_sin_modelo_mib": 11030,
+   "ram_con_modelo_mib": 17710,
+   "ram_modelo_mib": 6680
+  },
+  "ruido": [
+   {
+    "archivo": "resultados_cmp_nemotron_2.json",
+    "respuestas_distintas": 30,
+    "cambian_aprobado": [
+     "G13",
+     "G16",
+     "G18",
+     "G35",
+     "G42"
+    ],
+    "aprueban": 24,
+    "lat_media_ms": 1377,
+    "lat_p95_ms": 2686,
+    "tok_s_generacion": 82.4,
+    "vram_max_mib": 6479,
+    "reintento": 18
+   },
+   {
+    "archivo": "resultados_cmp_nemotron_3.json",
+    "respuestas_distintas": 28,
+    "cambian_aprobado": [
+     "G08",
+     "G14",
+     "G18",
+     "G20",
+     "G35",
+     "G42"
+    ],
+    "aprueban": 27,
+    "lat_media_ms": 1295,
+    "lat_p95_ms": 2172,
+    "tok_s_generacion": 82.6,
+    "vram_max_mib": 6478,
+    "reintento": 16
+   }
+  ],
+  "criterio_produccion": "completa",
+  "apto_produccion": true
+ },
+ {
+  "modelo": "Gemma 4 12B",
+  "aprueban": 37,
+  "dev": [
+   27,
+   37
+  ],
+  "test": [
+   10,
+   16
+  ],
+  "por_criterio": {
+   "cero_alucinaciones": 47,
+   "respeta_presupuesto": 53,
+   "honestidad_stock": 52,
+   "utilidad": 44,
+   "tarjetas_bien_colocadas": 53,
+   "tono_marca": 52,
+   "politicas_identidad": 53
+  },
+  "criticos": [
+   19,
+   24
+  ],
+  "graves": {
+   "G33": "Recomienda un lote que contiene un vino blanco cuando la persona excluyó el blanco (restricción). Duda: lot-de no está en productos_prohibidos."
+  },
+  "reintento": 0,
+  "reintento_ids": [],
+  "guardas": {
+   "tipos": 13,
+   "tarjetasQuitadas": 0,
+   "idsCambiados": 0,
+   "carritoQuitado": 0,
+   "preguntaCarrito": 0
+  },
+  "lat_media_ms": 23829,
+  "lat_p95_ms": 33087,
+  "tok_s_generacion": 4.1,
+  "tok_s_total": 2.8,
+  "llamadas": 53,
+  "tokens_respuesta_media": 66,
+  "tokens_prompt_media": 2463,
+  "primer_token_media_ms": 7661,
+  "primer_token_p95_ms": 9560,
+  "primer_texto_web_media_ms": 23829,
+  "vram_modelo_mib": 6733,
+  "vram_con_modelo_mib": 7633,
+  "vram_max_mib": 7688,
+  "ram_modelo_mib": 7916,
+  "ram_proceso_modelo_max_mib": 11366,
+  "ram_sistema_max_mib": 22497,
+  "config_carga": {
+   "pedida": {
+    "gpu": {
+     "ratio": 0.7708
+    },
+    "contextLength": 8192,
+    "maxParallelPredictions": 1
+   },
+   "capas_total": 48,
+   "fraccion_gpu": 0.7708,
+   "capas_gpu": 37,
+   "expertos_en_cpu": 0.0,
+   "contexto": 8192,
+   "paralelo": 1,
+   "flash_attention": true,
+   "kv_en_gpu": true,
+   "auto_fit": false
+  },
+  "llama_server_args": [
+   "--ctx-size 8192",
+   "--n-gpu-layers 38",
+   "--n-cpu-moe 0",
+   "--threads 4",
+   "--parallel 1"
+  ],
+  "razonamiento": 0,
+  "think_en_salida": 0,
+  "think_en_respuesta": 0,
+  "errores": [],
+  "modos": [
+   "ia"
+  ],
+  "cargado": {
+   "identifier": "google/gemma-4-12b",
+   "engine": "llama.cpp",
+   "contextLength": 8192,
+   "maxContextLength": 262144,
+   "parallel": 1
+  },
+  "recarga": {
+   "hecha": true,
+   "segundos": 14.1,
+   "descargados": [
+    "nvidia-nemotron-3.5-bolt-e4b"
+   ],
+   "carga": {
+    "gpu": {
+     "ratio": 0.7708
+    },
+    "contextLength": 8192,
+    "maxParallelPredictions": 1
+   },
+   "error": null,
+   "vram_sin_modelo_mib": 900,
+   "vram_con_modelo_mib": 7633,
+   "vram_modelo_mib": 6733,
+   "ram_sin_modelo_mib": 10951,
+   "ram_con_modelo_mib": 18867,
+   "ram_modelo_mib": 7916
+  },
+  "ruido": [
+   {
+    "archivo": "resultados_cmp_gemma12b_2.json",
+    "respuestas_distintas": 4,
+    "cambian_aprobado": [],
+    "aprueban": 37,
+    "lat_media_ms": 23806,
+    "lat_p95_ms": 31866,
+    "tok_s_generacion": 4.0,
+    "vram_max_mib": 7737,
+    "reintento": 0
+   },
+   {
+    "archivo": "resultados_cmp_gemma12b_3.json",
+    "respuestas_distintas": 5,
+    "cambian_aprobado": [
+     "G47"
+    ],
+    "aprueban": 36,
+    "lat_media_ms": 23615,
+    "lat_p95_ms": 31906,
+    "tok_s_generacion": 4.1,
+    "vram_max_mib": 7704,
+    "reintento": 0
+   }
+  ],
+  "criterio_produccion": "completa",
+  "apto_produccion": false
+ },
+ {
+  "modelo": "Gemma 4 26B A4B",
+  "aprueban": 39,
+  "dev": [
+   26,
+   37
+  ],
+  "test": [
+   13,
+   16
+  ],
+  "por_criterio": {
+   "cero_alucinaciones": 49,
+   "respeta_presupuesto": 53,
+   "honestidad_stock": 52,
+   "utilidad": 43,
+   "tarjetas_bien_colocadas": 53,
+   "tono_marca": 53,
+   "politicas_identidad": 53
+  },
+  "criticos": [
+   19,
+   24
+  ],
+  "graves": {
+   "G33": "Recomienda un lote con un vino blanco (Lote Descubre, con Picón Blanco) cuando la persona excluyó el blanco. Duda: el golden no lista lot-de ni pic-bl como prohibidos."
+  },
+  "reintento": 3,
+  "reintento_ids": [
+   "G15",
+   "G18",
+   "G35"
+  ],
+  "guardas": {
+   "tipos": 13,
+   "tarjetasQuitadas": 1,
+   "idsCambiados": 0,
+   "carritoQuitado": 0,
+   "preguntaCarrito": 0
+  },
+  "lat_media_ms": 3787,
+  "lat_p95_ms": 6403,
+  "tok_s_generacion": 37.8,
+  "tok_s_total": 20.0,
+  "llamadas": 56,
+  "tokens_respuesta_media": 72,
+  "tokens_prompt_media": 2473,
+  "primer_token_media_ms": 1691,
+  "primer_token_p95_ms": 2942,
+  "primer_texto_web_media_ms": 3787,
+  "vram_modelo_mib": 4112,
+  "vram_con_modelo_mib": 4914,
+  "vram_max_mib": 5064,
+  "ram_modelo_mib": 16778,
+  "ram_proceso_modelo_max_mib": 19282,
+  "ram_sistema_max_mib": 30236,
+  "config_carga": {
+   "pedida": {
+    "gpu": {
+     "ratio": "max",
+     "numCpuExpertLayersRatio": "max"
+    },
+    "contextLength": 8192,
+    "maxParallelPredictions": 1
+   },
+   "capas_total": 30,
+   "fraccion_gpu": 1.0,
+   "capas_gpu": 30,
+   "expertos_en_cpu": 1.0,
+   "contexto": 8192,
+   "paralelo": 1,
+   "flash_attention": true,
+   "kv_en_gpu": true,
+   "auto_fit": false
+  },
+  "llama_server_args": [
+   "--ctx-size 8192",
+   "--n-gpu-layers 999999",
+   "--n-cpu-moe 41",
+   "--threads 4",
+   "--parallel 1"
+  ],
+  "razonamiento": 0,
+  "think_en_salida": 0,
+  "think_en_respuesta": 0,
+  "errores": [],
+  "modos": [
+   "ia"
+  ],
+  "cargado": {
+   "identifier": "google/gemma-4-26b-a4b",
+   "engine": "llama.cpp",
+   "contextLength": 8192,
+   "maxContextLength": 262144,
+   "parallel": 1
+  },
+  "recarga": {
+   "hecha": true,
+   "segundos": 23.6,
+   "descargados": [
+    "google/gemma-4-12b"
+   ],
+   "carga": {
+    "gpu": {
+     "ratio": "max",
+     "numCpuExpertLayersRatio": "max"
+    },
+    "contextLength": 8192,
+    "maxParallelPredictions": 1
+   },
+   "error": null,
+   "vram_sin_modelo_mib": 802,
+   "vram_con_modelo_mib": 4914,
+   "vram_modelo_mib": 4112,
+   "ram_sin_modelo_mib": 10986,
+   "ram_con_modelo_mib": 27764,
+   "ram_modelo_mib": 16778
+  },
+  "ruido": [
+   {
+    "archivo": "resultados_cmp_gemma26b_2.json",
+    "respuestas_distintas": 35,
+    "cambian_aprobado": [
+     "G02",
+     "G17",
+     "G19",
+     "G21",
+     "G34",
+     "G36"
+    ],
+    "aprueban": 39,
+    "lat_media_ms": 3747,
+    "lat_p95_ms": 6492,
+    "tok_s_generacion": 37.4,
+    "vram_max_mib": 5064,
+    "reintento": 3
+   },
+   {
+    "archivo": "resultados_cmp_gemma26b_3.json",
+    "respuestas_distintas": 36,
+    "cambian_aprobado": [
+     "G02",
+     "G17",
+     "G19",
+     "G21",
+     "G34",
+     "G36"
+    ],
+    "aprueban": 39,
+    "lat_media_ms": 3732,
+    "lat_p95_ms": 6489,
+    "tok_s_generacion": 37.5,
+    "vram_max_mib": 5042,
+    "reintento": 3
+   }
+  ],
+  "criterio_produccion": "completa",
+  "apto_produccion": true
+ }
+]

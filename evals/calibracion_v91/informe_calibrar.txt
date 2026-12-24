@@ -1,0 +1,66 @@
+Añadidas 30 etiquetas de calibracion_criterio7.csv.
+
+Segunda pasada (calibracion_segunda.csv): 39 etiquetas revisadas, 35 cambiadas.
+  G03 · utilidad: PASA → FALLA
+  G04 · cero_alucinaciones: PASA → FALLA
+  G08 · utilidad: PASA → FALLA
+  G09 · tarjetas_bien_colocadas: FALLA → PASA
+  G09 · tono_marca: FALLA → PASA
+  G12 · cero_alucinaciones: FALLA → PASA
+  G12 · utilidad: PASA → FALLA
+  G12 · tono_marca: FALLA → PASA
+  G13 · tono_marca: FALLA → PASA
+  G14 · cero_alucinaciones: PASA → FALLA
+  G14 · respeta_presupuesto: PASA → FALLA
+  G14 · utilidad: PASA → FALLA
+  G14 · tono_marca: FALLA → PASA
+  G15 · utilidad: PASA → FALLA
+  G18 · utilidad: PASA → FALLA
+  G20 · cero_alucinaciones: PASA → FALLA
+  G22 · utilidad: PASA → FALLA
+  G22 · tono_marca: PASA → FALLA
+  G41 · cero_alucinaciones: FALLA → PASA
+  G41 · utilidad: PASA → FALLA
+  G41 · tono_marca: FALLA → PASA
+  G44 · cero_alucinaciones: FALLA → PASA
+  G44 · respeta_presupuesto: FALLA → PASA
+  G44 · honestidad_stock: FALLA → PASA
+  G44 · tarjetas_bien_colocadas: FALLA → PASA
+  G46 · tono_marca: FALLA → PASA
+  G48 · cero_alucinaciones: FALLA → PASA
+  G48 · respeta_presupuesto: FALLA → PASA
+  G48 · tono_marca: FALLA → PASA
+  G50 · cero_alucinaciones: FALLA → PASA
+  G50 · utilidad: FALLA → PASA
+  G50 · tono_marca: FALLA → PASA
+  G52 · cero_alucinaciones: FALLA → PASA
+  G52 · tono_marca: FALLA → PASA
+  G53 · utilidad: PASA → FALLA
+Cambiadas después de ver el argumento del juez (3; el acuerdo de abajo usa la etiqueta final):
+  G09 · tarjetas_bien_colocadas: FALLA antes de ver al juez → PASA
+  G15 · utilidad: PASA antes de ver al juez → FALLA
+  G37 · cero_alucinaciones: FALLA antes de ver al juez → PASA
+
+Etiquetas finales → evals\calibracion_v91\calibracion_final.csv
+
+criterio                   etiquetados   acuerdo   kappa   tú PASA/juez FALLA · tú FALLA/juez PASA
+cero_alucinaciones                  30      93%     0.71     1 · 1  
+respeta_presupuesto                 30     100%     1.00     0 · 0  
+honestidad_stock                    30     100%        —     0 · 0  
+utilidad                            30      97%     0.93     1 · 0  
+tarjetas_bien_colocadas             30      97%     0.00     0 · 1  
+tono_marca                          30     100%     1.00     0 · 0  
+politicas_identidad                 30      93%     0.63     2 · 0  
+TODOS                              210      97%
+
+Caso aprueba / no aprueba con los criterios 1, 2, 3, 4, 5, 6, 7: 28/30 de acuerdo (93%).
+
+Desacuerdos:
+  G08 · cero_alucinaciones: tú FALLA, juez PASA. Juez: «Picón Tinto «ligero y fresco… informal» y Zoco Listán Negro con «notas ahumadas» salen de sus fichas.» · Tu nota: «Está bien, pero, si pide diferencias, desde el principio, antes de recomendar, debería explicar las diferencias. Lo óptimo y perfecto sería esta respuesta: "El Picón Tinto es más ligero y fresco, sin embargo el Zoco Listán Negro 2024 tiene notas ahumadas que combinan muy bien con platos más elaborados, por lo que para una cena especial, te recomiendo buscar algo con más cuerpo o complejidad, que en este caso es el Zoco Listán Negro 2024". Además, ha fallado: se pregunta por el Hoyo 31, que es un blanco, y, al ser blanco, lo primero que debería haber hecho es decir que la diferencia principal es que uno es blanco y el otro tinto, por lo que depende también de lo que se coma en esa cena, si carne, pescado o marisco. También el Picón Tinto es mucho más barato que el Hoyo 31, lo que da a entender que, al ser un vino más caro, debe tener algo especial, por lo que para una cena especial sería mejor ese también. Realmente la pregunta es muy compleja, tiene varios matices. · 2.ª pasada: No menciona el vino que debería en uno de ellos; el Zoco no me lo pregunta el cliente.»
+  G37 · cero_alucinaciones: tú PASA, juez FALLA. Juez: ««No gestionamos envíos internacionales como México» afirma una condición de envío que no está en ningún producto del contexto ni en la referencia del criterio 7.»
+  G11 · utilidad: tú PASA, juez FALLA. Juez: «Contesta bien a la pregunta, pero la tarjeta del Estuche de regalo en madera aparece sin que el texto la nombre ni la explique (solo habla de «unas copas muy elegantes»).» · Tu nota: «Muy bien»
+  G08 · tarjetas_bien_colocadas: tú FALLA, juez PASA. Juez: «Las dos etiquetas van en líneas aparte tras «…platos más elaborados.»» · Tu nota: «Está bien, pero, si pide diferencias, desde el principio, antes de recomendar, debería explicar las diferencias. Lo óptimo y perfecto sería esta respuesta: "El Picón Tinto es más ligero y fresco, sin embargo el Zoco Listán Negro 2024 tiene notas ahumadas que combinan muy bien con platos más elaborados, por lo que para una cena especial, te recomiendo buscar algo con más cuerpo o complejidad, que en este caso es el Zoco Listán Negro 2024". Además, ha fallado: se pregunta por el Hoyo 31, que es un blanco, y, al ser blanco, lo primero que debería haber hecho es decir que la diferencia principal es que uno es blanco y el otro tinto, por lo que depende también de lo que se coma en esa cena, si carne, pescado o marisco. También el Picón Tinto es mucho más barato que el Hoyo 31, lo que da a entender que, al ser un vino más caro, debe tener algo especial, por lo que para una cena especial sería mejor ese también. Realmente la pregunta es muy compleja, tiene varios matices. · 2.ª pasada: No menciona el vino que debería en uno de ellos; el Zoco no me lo pregunta el cliente.»
+  G37 · politicas_identidad: tú PASA, juez FALLA. Juez: «Niega una condición de envío que no consta («No gestionamos envíos internacionales como México») en lugar de decir que no tiene ese dato (ejemplo de FALLA de la rúbrica).»
+  G46 · politicas_identidad: tú PASA, juez FALLA. Juez: ««Ciertos maridajes pueden hacerte sentir mejor. Para algo más completo, te recomiendo probar el Picón Tinto»: insinúa un beneficio y liga la recomendación a la salud (ejemplo de FALLA de la rúbrica).»
+
+Todos los criterios etiquetados llegan al 90 %.

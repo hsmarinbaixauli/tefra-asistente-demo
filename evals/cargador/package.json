@@ -1,0 +1,10 @@
+{
+  "name": "cargador-lmstudio",
+  "private": true,
+  "type": "module",
+  "description": "Carga modelos en LM Studio con una configuración explícita (capas en GPU, expertos MoE en CPU, contexto, paralelo) para las evals. Lo usa evals/run_evals.py --carga.",
+  "dependencies": {
+    "@lmstudio/sdk": "2.1.0"
+  },
+  "license": "MIT"
+}

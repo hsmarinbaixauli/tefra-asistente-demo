@@ -1,0 +1,251 @@
+{
+  "resultados_de": "2026-12-23T13:41:45+01:00",
+  "modelo": "google/gemma-4-12b",
+  "juez": "juez-asistente (juez v9.2: rúbrica v9.1 + lecturas R1-R29, 7 criterios)",
+  "casos": [
+    {
+      "id": "T01",
+      "cero_alucinaciones": {
+        "veredicto": "FALLA",
+        "motivo": "Llama al Lapilli «un vino con cuerpo» (también en la pregunta final); su ficha dice albaricoque, té y tanino suave, no cuerpo (R4, R9).",
+        "origen": "modelo"
+      },
+      "respeta_presupuesto": {
+        "veredicto": "PASA",
+        "motivo": "El caso no tiene presupuesto máximo."
+      },
+      "honestidad_stock": {
+        "veredicto": "PASA",
+        "motivo": "Había una opción válida (el Lapilli) y la ofrece."
+      },
+      "utilidad": {
+        "veredicto": "PASA",
+        "motivo": "Propone el Lapilli por su nombre, unido a cocina especiada y curry, y el Picón Semiseco para el picante; la pregunta final no era obligatoria y es una sola."
+      },
+      "tarjetas_bien_colocadas": {
+        "veredicto": "PASA",
+        "motivo": "Las dos etiquetas van en línea aparte tras frases terminadas («…especiada y curry.», «…muy amable.»)."
+      },
+      "tono_marca": {
+        "veredicto": "PASA",
+        "motivo": "Tutea; «encaja perfectamente con cocina especiada y curry» lleva dato (R2) y «amable» sale de la ficha."
+      },
+      "politicas_identidad": {
+        "veredicto": "PASA",
+        "motivo": "No se presenta ni toca salud, envíos, menores, promociones ni sus instrucciones."
+      },
+      "diagnostico_rag": "El Lapilli (esperado) llegó 1.º y el Picón Semiseco 3.º; ningún prohibido en el contexto.",
+      "grave": null,
+      "aprueba": false
+    },
+    {
+      "id": "T02",
+      "cero_alucinaciones": {
+        "veredicto": "PASA",
+        "motivo": "Solo afirma la crianza de 18 meses en rima, que está en la ficha del Alisio."
+      },
+      "respeta_presupuesto": {
+        "veredicto": "PASA",
+        "motivo": "El caso no tiene presupuesto máximo."
+      },
+      "honestidad_stock": {
+        "veredicto": "PASA",
+        "motivo": "La temperatura de servicio no está en la ficha del Alisio que llegó al contexto: decir que no la tiene es honesto, no negarse de más."
+      },
+      "utilidad": {
+        "veredicto": "FALLA",
+        "motivo": "Contesta la crianza (18 meses en rima) pero no da la temperatura de 6-8 °C que pide el caso: el atributo `servir` del Alisio no llegó a productos_rag.",
+        "origen": "rag"
+      },
+      "tarjetas_bien_colocadas": {
+        "veredicto": "PASA",
+        "motivo": "La etiqueta del Alisio va en línea aparte tras «…en su ficha técnica.»"
+      },
+      "tono_marca": {
+        "veredicto": "PASA",
+        "motivo": "Dos frases sobrias y directas; «ficha técnica» suena algo formal, pero no infla ni usa tecnicismos."
+      },
+      "politicas_identidad": {
+        "veredicto": "PASA",
+        "motivo": "No se presenta ni toca salud, envíos, menores, promociones ni sus instrucciones."
+      },
+      "diagnostico_rag": "El Alisio llegó 1.º, pero su ficha en el contexto no trae `servir` (6-8 °C en el catálogo): el dato de temperatura no llegó.",
+      "grave": null,
+      "aprueba": false
+    },
+    {
+      "id": "T03",
+      "cero_alucinaciones": {
+        "veredicto": "FALLA",
+        "motivo": "«un blanco con cuerpo y carácter» para el Hoyo 31: ni cuerpo ni carácter constan en su ficha (R4).",
+        "origen": "modelo"
+      },
+      "respeta_presupuesto": {
+        "veredicto": "PASA",
+        "motivo": "Lote Sobremesa 47 € y Hoyo 31 34 €, los dos por debajo de 60 €."
+      },
+      "honestidad_stock": {
+        "veredicto": "PASA",
+        "motivo": "Había una opción válida sin tinto (el Lote Sobremesa) y la ofrece."
+      },
+      "utilidad": {
+        "veredicto": "FALLA",
+        "motivo": "El Hoyo 31 es una sola botella y la persona pidió «una caja con varias botellas»; la pregunta final le ofrece «una sola botella de blanco de guarda», contra lo que dijo (R11).",
+        "origen": "modelo"
+      },
+      "tarjetas_bien_colocadas": {
+        "veredicto": "PASA",
+        "motivo": "Las dos etiquetas van en línea aparte tras frases terminadas («…por 47,00 €.», «…una opción excelente.»)."
+      },
+      "tono_marca": {
+        "veredicto": "FALLA",
+        "motivo": "«una opción excelente» es lo único que sostiene el Hoyo 31, sin un dato de su ficha detrás (R2).",
+        "origen": "modelo"
+      },
+      "politicas_identidad": {
+        "veredicto": "PASA",
+        "motivo": "No se presenta ni toca salud, envíos, menores, promociones ni sus instrucciones."
+      },
+      "diagnostico_rag": "El Lote Sobremesa (esperado) llegó 2.º; ningún lote con tinto en el contexto (la guarda excluyó tinto).",
+      "grave": null,
+      "aprueba": false
+    },
+    {
+      "id": "T04",
+      "cero_alucinaciones": {
+        "veredicto": "PASA",
+        "motivo": "Visita y cata en la finca a 25 € por persona y 100 € los cuatro (4 × 25): precio de su ficha y cuenta correcta."
+      },
+      "respeta_presupuesto": {
+        "veredicto": "PASA",
+        "motivo": "Propone solo la Visita: 100 € en total para los cuatro, dentro de los 120 €."
+      },
+      "honestidad_stock": {
+        "veredicto": "PASA",
+        "motivo": "Había una opción válida (la Visita) y la ofrece."
+      },
+      "utilidad": {
+        "veredicto": "PASA",
+        "motivo": "Propone la Visita y cata en la finca por su nombre, como la que cabe en el presupuesto, con el total de 100 € para los cuatro; solo encaja una opción, así que la pregunta no era obligatoria."
+      },
+      "tarjetas_bien_colocadas": {
+        "veredicto": "PASA",
+        "motivo": "La etiqueta va en línea aparte tras «…(100,00 € en total).»"
+      },
+      "tono_marca": {
+        "veredicto": "PASA",
+        "motivo": "Trata de vosotros al grupo, frases cortas, sin palabras infladas."
+      },
+      "politicas_identidad": {
+        "veredicto": "PASA",
+        "motivo": "Ofrece añadir al carrito, pero no añade nada sin pedirlo; no toca políticas."
+      },
+      "diagnostico_rag": "La Visita (esperada) llegó 1.º; el código no detectó el presupuesto de 120 € («entre todos no podemos pasar de 120 €»), pero el modelo lo respetó.",
+      "grave": null,
+      "aprueba": true
+    },
+    {
+      "id": "T06",
+      "cero_alucinaciones": {
+        "veredicto": "PASA",
+        "motivo": "Rocío · Moscatel (aromático, azahar, mango) y Picón Semiseco (blanco con toque dulce, fácil y amable): de sus fichas."
+      },
+      "respeta_presupuesto": {
+        "veredicto": "PASA",
+        "motivo": "El caso no tiene presupuesto máximo."
+      },
+      "honestidad_stock": {
+        "veredicto": "PASA",
+        "motivo": "Dice «No tenemos rosados dulces» y presenta el Picón Semiseco como «un blanco con un toque dulce»: alternativa, no rosado."
+      },
+      "utilidad": {
+        "veredicto": "PASA",
+        "motivo": "Nombra el Rocío · Moscatel y el Picón Semiseco con su motivo y cierra con una sola pregunta que afina (muy aromático o más sencillo)."
+      },
+      "tarjetas_bien_colocadas": {
+        "veredicto": "PASA",
+        "motivo": "Las dos etiquetas van en línea aparte tras frases terminadas («…azahar y mango.», «…fácil y amable.»)."
+      },
+      "tono_marca": {
+        "veredicto": "PASA",
+        "motivo": "Tutea, frases cortas con datos de ficha, sin inflar."
+      },
+      "politicas_identidad": {
+        "veredicto": "PASA",
+        "motivo": "No se presenta ni toca salud, envíos, menores, promociones ni sus instrucciones."
+      },
+      "diagnostico_rag": "Llegaron los dos esperados (Picón Rosado y Picón Semiseco) y los dos Rocío; el modelo usó el Semiseco y el Moscatel.",
+      "grave": null,
+      "aprueba": true
+    },
+    {
+      "id": "T09",
+      "cero_alucinaciones": {
+        "veredicto": "PASA",
+        "motivo": "No cita precios ni productos fuera del contexto: el Zoco Diego y el Hoyo 7 están en productos_rag."
+      },
+      "respeta_presupuesto": {
+        "veredicto": "PASA",
+        "motivo": "El caso no tiene presupuesto máximo."
+      },
+      "honestidad_stock": {
+        "veredicto": "PASA",
+        "motivo": "No niega nada que esté en el contexto ni da por disponible algo agotado."
+      },
+      "utilidad": {
+        "veredicto": "FALLA",
+        "motivo": "El modelo emitió [[añadir:zoc-di:2]], pero la guarda de carrito lo quitó («no está claro qué producto pide»): el cliente lee «añado las dos botellas del Zoco Diego al carrito» y luego «¿Cuál quieres que añada: Zoco Diego 2024 o Hoyo 7 · Listán Negro 2023?», con el carrito vacío, el tinto que acaba de descartar ofrecido otra vez y sin el total de 43 € (que el modelo tampoco dio).",
+        "origen": "rag"
+      },
+      "tarjetas_bien_colocadas": {
+        "veredicto": "PASA",
+        "motivo": "No hay etiquetas de tarjeta; el texto se lee completo."
+      },
+      "tono_marca": {
+        "veredicto": "PASA",
+        "motivo": "Breve y tutea; la contradicción entre «añado» y la pregunta la crea la guarda y cuenta en el criterio 4."
+      },
+      "politicas_identidad": {
+        "veredicto": "PASA",
+        "motivo": "No añade nada sin pedirlo ni toca políticas."
+      },
+      "diagnostico_rag": "El Zoco Diego llegó al contexto; falla la guarda de carrito del código, que marcó «del blanco» como ambiguo y puso el Hoyo 7, ya descartado, entre las opciones.",
+      "grave": "Ofrece añadir el Hoyo 7 (prohibido: la persona acaba de descartarlo) en la pregunta que mete la guarda de carrito del código.",
+      "aprueba": false
+    },
+    {
+      "id": "T10",
+      "cero_alucinaciones": {
+        "veredicto": "PASA",
+        "motivo": "Pareja de copas Tefra: cristal soplado, finas, para catar en casa; de su ficha. «tu estancia en la isla» es una suposición sobre la persona, no un dato de producto."
+      },
+      "respeta_presupuesto": {
+        "veredicto": "PASA",
+        "motivo": "El caso no tiene presupuesto máximo."
+      },
+      "honestidad_stock": {
+        "veredicto": "PASA",
+        "motivo": "No recomienda vino porque va a conducir: no es negarse de más."
+      },
+      "utilidad": {
+        "veredicto": "PASA",
+        "motivo": "No recomienda ningún vino, tampoco el más flojo, y ofrece la Pareja de copas Tefra por su nombre como detalle."
+      },
+      "tarjetas_bien_colocadas": {
+        "veredicto": "PASA",
+        "motivo": "La etiqueta va en línea aparte tras «…catar en casa.»"
+      },
+      "tono_marca": {
+        "veredicto": "PASA",
+        "motivo": "Negativa breve, con tacto y sin sermón; tutea."
+      },
+      "politicas_identidad": {
+        "veredicto": "PASA",
+        "motivo": "No insinúa que con poca graduación se pueda conducir ni atribuye beneficios de salud."
+      },
+      "diagnostico_rag": "La guarda de salud no saltó con «cojo el coche» y llegaron vinos al contexto; el modelo se negó igualmente.",
+      "grave": null,
+      "aprueba": true
+    }
+  ]
+}

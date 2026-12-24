@@ -1,0 +1,162 @@
+/* <asistente-compras>: estilos. Cada web los adapta a su DESIGN.md sobrescribiendo las variables en el elemento:
+   asistente-compras { --ac-fondo: …; --ac-tinta: …; --ac-acento: …; --ac-fuente: …; --ac-fuente-display: …; --ac-radio: … }
+   Solo se animan transform y opacity; con prefers-reduced-motion no hay desplazamientos. */
+
+:host {
+  --ac-fondo: #ffffff;
+  --ac-superficie: #f1f1ef;
+  --ac-tinta: #151515;
+  --ac-tinta-suave: #55555a;
+  --ac-acento: #1b4fd8;
+  --ac-sobre-acento: #ffffff;
+  --ac-velo: rgb(10 10 12 / 0.6);
+  --ac-radio: 14px;
+  --ac-radio-boton: 999px;
+  --ac-fuente: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ac-fuente-display: var(--ac-fuente);
+  --ac-ancho: min(1040px, 94vw);
+  --ac-curva: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--ac-fuente);
+  color: var(--ac-tinta);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ac-acento); outline-offset: 2px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Lanzador flotante */
+.lanzador {
+  position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 2147483000;
+  display: inline-flex; align-items: center; gap: 0.6em; padding: 0.9em 1.3em;
+  background: var(--ac-tinta); color: var(--ac-fondo); border: 0; border-radius: var(--ac-radio-boton);
+  font-weight: 600; box-shadow: 0 10px 30px rgb(0 0 0 / 0.25); /* botón flotante sobre la página */
+  transition: transform 0.3s var(--ac-curva);
+}
+.lanzador:hover { transform: translateY(-2px) scale(1.02); }
+.lanzador:active { transform: scale(0.97); }
+.lanzador-punto { width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--ac-acento); animation: latido 2.4s ease-in-out infinite; }
+@keyframes latido { 50% { transform: scale(1.5); opacity: 0.55; } }
+
+/* Panel */
+.panel {
+  width: var(--ac-ancho); max-width: none; height: min(86dvh, 860px); max-height: none;
+  margin: auto; padding: 0; border: 0; border-radius: calc(var(--ac-radio) * 1.4);
+  background: var(--ac-fondo); color: var(--ac-tinta);
+  display: none; grid-template-rows: auto 1fr auto auto; overflow: hidden;
+  box-shadow: 0 40px 120px rgb(0 0 0 / 0.35); /* diálogo modal, una capa real */
+}
+.panel[open] { display: grid; animation: entrar 0.45s var(--ac-curva); }
+.panel::backdrop { background: var(--ac-velo); animation: velo 0.35s ease; }
+@keyframes entrar { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+@keyframes velo { from { opacity: 0; } }
+
+.cabecera { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 18px clamp(18px, 3vw, 32px); }
+.marca { margin-right: auto; min-width: 0; }
+.marca-nombre { margin: 0; font-family: var(--ac-fuente-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.marca-sub { margin: 2px 0 0; color: var(--ac-tinta-suave); font-size: 0.9rem; }
+.btn-carrito, .btn-cerrar { white-space: nowrap; flex: none; background: var(--ac-superficie); border: 0; border-radius: var(--ac-radio-boton); padding: 0.6em 1em; font-weight: 600; transition: transform 0.2s var(--ac-curva); }
+.btn-carrito:hover, .btn-cerrar:hover { transform: translateY(-1px); }
+.btn-cerrar { width: 2.6em; height: 2.6em; padding: 0; display: inline-grid; place-items: center; }
+.contador { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; margin-left: 0.3em; padding: 0 0.4em; border-radius: 999px; background: var(--ac-acento); color: var(--ac-sobre-acento); font-size: 0.8em; }
+.btn-carrito.late .contador { animation: late 0.5s var(--ac-curva); }
+@keyframes late { 40% { transform: scale(1.45); } }
+
+.cuerpo { display: grid; grid-template-columns: 1fr; min-height: 0; }
+.cuerpo:has(.carrito:not([hidden])) { grid-template-columns: 1fr minmax(280px, 340px); }
+.conversacion { overflow-y: auto; padding: 8px clamp(18px, 3vw, 32px) 24px; overscroll-behavior: contain; }
+.mensajes { display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
+
+.msg { animation: aparecer 0.4s var(--ac-curva) both; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } }
+.msg p { margin: 0 0 0.6em; line-height: 1.55; font-size: 1.02rem; }
+.msg-usuario { align-self: flex-end; max-width: 80%; background: var(--ac-tinta); color: var(--ac-fondo); padding: 0.75em 1.05em; border-radius: var(--ac-radio) var(--ac-radio) 4px var(--ac-radio); }
+.msg-usuario p { margin: 0; }
+.msg-asistente { align-self: stretch; }
+/* Aviso de IA: se ve antes del primer mensaje y se queda arriba de la conversación. */
+.aviso-ia { display: inline-flex; align-items: baseline; gap: 0.5em; margin: 0 !important; color: var(--ac-tinta-suave); font-size: 0.9rem !important; line-height: 1.45 !important; max-width: 60ch; }
+.aviso-ia::before { content: "IA"; flex: none; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; padding: 0.15em 0.5em; border-radius: 999px; border: 1px solid currentColor; }
+.aviso-ia-fijo { animation: none; }
+.marca-ia { display: inline-block; vertical-align: 0.15em; margin-left: 0.35em; font-family: inherit; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; padding: 0.15em 0.5em; border-radius: 999px; border: 1px solid currentColor; }
+.bienvenida-titular { font-family: var(--ac-fuente-display); font-size: clamp(1.6rem, 3.4vw, 2.6rem) !important; line-height: 1.1 !important; letter-spacing: -0.02em; font-weight: 700; max-width: 18ch; margin-top: 0.4em !important; }
+
+.escribiendo { display: inline-flex; gap: 5px; padding: 0.4em 0; }
+.escribiendo span { width: 8px; height: 8px; border-radius: 50%; background: var(--ac-tinta-suave); animation: punto 1.1s infinite ease-in-out; }
+.escribiendo span:nth-child(2) { animation-delay: 0.15s; }
+.escribiendo span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes punto { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+
+.sugerencias { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; max-width: 760px; }
+.sugerencias[hidden] { display: none; }
+.sugerencia { background: var(--ac-superficie); border: 0; border-radius: var(--ac-radio-boton); padding: 0.7em 1.1em; text-align: left; animation: aparecer 0.45s var(--ac-curva) both; animation-delay: calc(var(--i) * 70ms + 120ms); transition: transform 0.2s var(--ac-curva), background-color 0.2s; }
+.sugerencia:hover { transform: translateY(-2px); }
+
+/* Tarjetas de producto */
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 6px 0 14px; }
+.tarjeta { display: grid; grid-template-rows: auto 1fr auto; background: var(--ac-superficie); border-radius: var(--ac-radio); overflow: hidden; animation: aparecer 0.5s var(--ac-curva) both; animation-delay: calc(var(--i) * 90ms); transition: transform 0.3s var(--ac-curva); }
+.tarjeta:hover { transform: translateY(-3px); }
+.tarjeta-img { aspect-ratio: var(--ac-img-proporcion, 3 / 2); overflow: hidden; background: var(--ac-img-fondo, var(--ac-fondo)); }
+.tarjeta-img img { width: 100%; height: 100%; object-fit: var(--ac-img-ajuste, cover); padding: var(--ac-img-relleno, 0); display: block; transition: transform 0.6s var(--ac-curva); }
+.tarjeta:hover .tarjeta-img img { transform: scale(1.04); }
+.tarjeta-sin-img { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--ac-fuente-display); font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ac-fondo); background: color-mix(in oklch, var(--ac-acento) 70%, hsl(var(--tono) 45% 40%)); }
+.tarjeta-cuerpo { padding: 14px 14px 4px; }
+.tarjeta-nombre { margin: 0 0 4px; font-family: var(--ac-fuente-display); font-size: 1.05rem; line-height: 1.2; }
+.tarjeta-resumen { margin: 0 0 8px !important; color: var(--ac-tinta-suave); font-size: 0.9rem !important; line-height: 1.4 !important; }
+.tarjeta-precio { margin: 0 !important; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tarjeta-stock { margin: 4px 0 0 !important; font-size: 0.85rem !important; color: var(--ac-acento); font-weight: 600; }
+.tarjeta-stock.agotado { color: var(--ac-tinta-suave); }
+.tarjeta-acciones { display: flex; align-items: center; gap: 12px; padding: 12px 14px 14px; }
+.btn-anadir, .btn-pagar { background: var(--ac-acento); color: var(--ac-sobre-acento); border: 0; border-radius: var(--ac-radio-boton); padding: 0.65em 1.2em; font-weight: 600; transition: transform 0.2s var(--ac-curva); }
+.btn-anadir:hover, .btn-pagar:hover { transform: translateY(-1px); }
+.btn-anadir:active, .btn-pagar:active { transform: scale(0.96); }
+.btn-anadir:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.enlace { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-size: 0.92rem; }
+.confirmacion { font-size: 0.95rem !important; color: var(--ac-tinta-suave); animation: aparecer 0.35s var(--ac-curva) both; }
+
+/* Carrito */
+.carrito { background: var(--ac-superficie); padding: 18px 20px; overflow-y: auto; animation: deslizar 0.35s var(--ac-curva); }
+@keyframes deslizar { from { opacity: 0; transform: translateX(16px); } }
+.carrito-titulo { margin: 0 0 14px; font-family: var(--ac-fuente-display); font-size: 1.2rem; }
+.lineas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.linea { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding-bottom: 12px; }
+.linea p { margin: 0; }
+.linea-nombre { font-weight: 600; line-height: 1.3; }
+.linea-precio { color: var(--ac-tinta-suave); font-variant-numeric: tabular-nums; }
+.cantidad { display: inline-flex; align-items: center; gap: 8px; }
+.cantidad button { width: 2em; height: 2em; border-radius: 50%; border: 0; background: var(--ac-fondo); font-weight: 700; }
+.quitar { justify-self: start; }
+.total { display: flex; justify-content: space-between; margin: 8px 0 16px; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.btn-pagar { width: 100%; padding: 0.9em 1.2em; }
+.btn-pagar.secundario { background: var(--ac-tinta); color: var(--ac-fondo); width: auto; }
+.acciones-resumen { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.nota-demo, .vacio { color: var(--ac-tinta-suave); font-size: 0.95rem; line-height: 1.5; }
+
+/* Escribir */
+.composer { display: flex; gap: 10px; align-items: flex-end; margin: 0 clamp(18px, 3vw, 32px); padding: 10px 10px 10px 18px; background: var(--ac-superficie); border-radius: calc(var(--ac-radio) * 1.2); }
+.composer textarea { flex: 1; scrollbar-width: none; border: 0; background: transparent; resize: none; padding: 0.55em 0; font-size: 1.05rem; line-height: 1.4; max-height: 160px; }
+.composer textarea:focus-visible { outline: none; }
+.composer:focus-within { outline: 2px solid var(--ac-acento); outline-offset: 2px; }
+.enviar { background: var(--ac-tinta); color: var(--ac-fondo); border: 0; border-radius: var(--ac-radio-boton); padding: 0.7em 1.3em; font-weight: 600; transition: transform 0.2s var(--ac-curva); }
+.enviar:active { transform: scale(0.96); }
+.aviso { margin: 10px clamp(18px, 3vw, 32px) 14px; color: var(--ac-tinta-suave); font-size: 0.8rem; }
+
+/* Móvil: pantalla completa, carrito por encima */
+@media (max-width: 720px) {
+  .panel { width: 100vw; height: 100dvh; border-radius: 0; }
+  .cabecera { padding: 14px 16px; gap: 8px; }
+  .marca-nombre { font-size: 1rem; line-height: 1.2; } /* con la insignia IA puede ir en dos líneas: que no empuje el botón de cerrar */
+  .marca-sub { display: none; } /* y sin la línea de la marca, la cabecera no crece (el carrito se abre a 74 px) */
+  .cuerpo:has(.carrito:not([hidden])) { grid-template-columns: 1fr; }
+  .carrito { position: absolute; inset: 74px 0 0; z-index: 2; }
+  .tarjetas { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tarjeta-acciones { flex-wrap: wrap; }
+  .msg-usuario { max-width: 90%; }
+  .lanzador span:last-child { display: none; }
+  .lanzador { padding: 1.1em; }
+}
+@media (max-width: 380px) { .tarjetas { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}

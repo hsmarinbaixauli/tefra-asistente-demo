@@ -1,0 +1,512 @@
+/* Tefra · sistema visual (DESIGN.md). Solo tokens; nada de valores sueltos fuera de aquí salvo geometría. */
+:root {
+  --ceniza: #0E0D0C;
+  --ceniza-2: #1A1816;
+  --ceniza-3: #24211E;
+  --hueso: #E8E5E0;
+  --gris: #A39C92;
+  --pampano: #C5E04E;
+  --oxido: #B4532A;
+  --lava: #B02E1F;
+  --noche: #0B1622;
+  --rocio: #BCD8FF;
+
+  --f-display: "Anybody Variable", "Archivo Variable", system-ui, sans-serif;
+  --f-texto: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-anio: "Climate Crisis Variable", "Anybody Variable", sans-serif;
+
+  --t-h1: clamp(2.7rem, 6.2vw, 6.4rem);
+  --t-h2: clamp(2.6rem, 7.4vw, 7.2rem);
+  --t-afirmacion: clamp(1.3rem, 2.1vw, 1.95rem);
+  --t-texto: clamp(1.05rem, 1.05vw, 1.18rem);
+  --t-nota: 0.95rem;
+
+  --margen: clamp(16px, 3vw, 40px);
+  --calle: 20px;
+  --hueco: clamp(112px, 14vw, 220px);
+  --cab: 64px;
+  --curva: cubic-bezier(.16, 1, .3, 1);
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ceniza); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0; background: var(--ceniza); color: var(--hueso);
+  font-family: var(--f-texto); font-size: var(--t-texto); font-weight: 420; line-height: 1.5;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--pampano); }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 860; letter-spacing: -0.03em; line-height: 0.88; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+:focus-visible { outline: 2px solid var(--pampano); outline-offset: 3px; }
+::selection { background: var(--pampano); color: var(--ceniza); }
+.oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.saltar { position: fixed; left: var(--margen); top: -100px; z-index: 100; background: var(--pampano); color: var(--ceniza); padding: 10px 14px; font-weight: 650; }
+.saltar:focus { top: 12px; }
+.afirmacion { font-size: var(--t-afirmacion); line-height: 1.28; letter-spacing: -0.01em; max-width: 36ch; font-weight: 450; }
+
+/* Botones: planos y cuadrados */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6em; border: 0; border-radius: 0;
+  padding: 0.95em 1.4em; font-weight: 640; font-size: 1rem; line-height: 1; letter-spacing: 0.005em;
+  transition: transform .4s var(--curva), background-color .25s ease, color .25s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn-accion { background: var(--pampano); color: var(--ceniza); }
+.btn-accion:hover { background: var(--hueso); color: var(--ceniza); }
+.btn-fantasma { background: var(--ceniza-2); color: var(--hueso); }
+.btn-fantasma:hover { background: var(--hueso); color: var(--ceniza); }
+.btn-anadir { background: var(--hueso); color: var(--ceniza); }
+.btn-anadir:hover { background: var(--pampano); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.enlace { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; }
+.enlace:hover { color: var(--pampano); }
+
+/* Cabecera */
+.cabecera {
+  position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--cab);
+  display: flex; align-items: center; gap: 28px; padding: 0 var(--margen);
+  background: var(--ceniza); transition: transform .5s var(--curva), background-color .3s ease;
+}
+.cabecera.en-hero { background: transparent; }
+.cabecera.oculta { transform: translateY(-100%); }
+.cabecera-marca { font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 150; font-size: 1.3rem; letter-spacing: 0.02em; text-decoration: none; }
+.cabecera-nav { display: flex; gap: 26px; margin-right: auto; font-weight: 520; }
+.cabecera-nav a { text-decoration: none; }
+.cabecera-acciones { display: flex; gap: 8px; }
+.cabecera-acciones .btn { padding: 0.75em 1em; font-size: 0.95rem; }
+.atajo { font: inherit; font-size: 0.78em; color: var(--gris); }
+.cabecera-contador { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 .35em; background: var(--pampano); color: var(--ceniza); font-size: .85em; }
+.cabecera-contador.late { animation: late .5s var(--curva); }
+@keyframes late { 40% { transform: scale(1.35); } }
+
+/* Estado en vivo (HUD) */
+.hud {
+  position: fixed; left: var(--margen); bottom: 18px; z-index: 20; margin: 0; max-width: none;
+  font-size: 0.85rem; color: var(--gris); font-variant-numeric: tabular-nums;
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .5s ease, transform .5s var(--curva), visibility 0s linear .5s;
+  background: var(--ceniza); padding: 6px 10px;
+}
+.hud.visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.hud [data-hud-estado] { color: var(--hueso); }
+.hud .abierta { color: var(--pampano); }
+
+/* Lienzo de ceniza */
+/* Por encima del contenido: las escenas fijadas crean su propio contexto de apilado. Las formas esquivan el texto. */
+.ceniza { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.js-ceniza .ceniza { opacity: 1; }
+main, .pie { position: relative; }
+body { overflow-x: clip; }
+main { overflow-x: clip; }
+
+/* Duotono por CSS: la foto en gris se multiplica sobre la luz y la sombra se aclara encima. */
+.duo { --duo-sombra: #0E0D0C; --duo-luz: #E6DFD4; margin: 0; }
+.duo picture { display: block; position: relative; isolation: isolate; background: var(--duo-luz); overflow: hidden; height: 100%; }
+.duo picture img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1); }
+.duo picture::after { content: ""; position: absolute; inset: 0; background: var(--duo-sombra); mix-blend-mode: lighten; pointer-events: none; }
+.duo-oxido { --duo-sombra: #2A0F06; --duo-luz: #F2B48C; }
+.duo-tarde { --duo-sombra: #1C0D08; --duo-luz: #EDB98E; }
+.duo-dia { --duo-sombra: #0E0D0C; --duo-luz: #CFC6B8; }
+figcaption, .hoyo-pie, .noche-pie { font-size: var(--t-nota); color: var(--gris); margin-top: 10px; }
+
+/* Capas: fondos y fotos por debajo de la ceniza; texto por encima. */
+section { position: relative; }
+section > * { position: relative; z-index: 2; }
+.gancho-fondo, .hoyo-foto, .noche-foto { z-index: 0; }
+
+/* B01 · Gancho */
+.gancho {
+  min-height: 100svh; padding: calc(var(--cab) + 24px) var(--margen) 48px;
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--calle); align-content: end; row-gap: 28px;
+}
+.gancho-fondo { position: absolute; inset: 0; --duo-sombra: #0E0D0C; --duo-luz: #6B635A; }
+.gancho-fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(14 13 12 / .0) 30%, rgb(14 13 12 / .82) 100%); } /* velo neutro sobre la foto para leer el titular */
+.gancho-marca {
+  grid-column: 1 / -1; align-self: center; margin: 0 0 auto; max-width: none; text-align: center;
+  font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 150; line-height: .8;
+  font-size: clamp(5rem, 17vw, 18rem); letter-spacing: -0.02em; color: var(--hueso);
+}
+.js-ceniza .gancho-marca { visibility: hidden; }
+/* sin la fuente cargada, la marca de respaldo cambiaría de tamaño (CLS): se espera a la fuente */
+.js:not(.fuentes) .gancho-marca { visibility: hidden; }
+.gancho-texto { grid-column: 1 / span 7; }
+.gancho-titular { font-size: clamp(2.7rem, 5.6vw, 5.8rem); max-width: 16ch; font-variation-settings: "wdth" 112; }
+.gancho-sub { margin-top: 28px; font-size: clamp(1.08rem, 1.25vw, 1.3rem); max-width: 46ch; }
+.buscador { grid-column: 8 / -1; align-self: end; background: var(--ceniza-2); padding: 22px; }
+.buscador-etiqueta { display: block; font-family: var(--f-display); font-weight: 820; font-variation-settings: "wdth" 120; font-size: clamp(1.4rem, 2vw, 1.9rem); letter-spacing: -0.02em; margin-bottom: 14px; }
+.buscador-fila { display: flex; gap: 0; }
+.buscador-campo {
+  flex: 1; min-width: 0; border: 0; border-radius: 0; background: var(--ceniza); color: var(--hueso);
+  padding: 1em 1em; font: inherit; font-size: 1.02rem;
+}
+.buscador-campo::placeholder { color: var(--gris); opacity: 1; transition: opacity .35s ease; }
+.buscador-campo.cambiando::placeholder { opacity: 0; }
+.buscador-nota { margin: 12px 0 0; font-size: var(--t-nota); color: var(--gris); }
+
+/* B02 · 1730 */
+.anio {
+  padding: var(--hueco) var(--margen); color: var(--hueso);
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--calle); row-gap: 40px; align-items: end;
+  min-height: 160svh; align-content: center; background: var(--lava);
+}
+.anio-cifra {
+  grid-column: 1 / -1; font-family: var(--f-anio); font-variation-settings: "YEAR" 1979; font-size: clamp(7rem, 31vw, 32rem);
+  line-height: .78; letter-spacing: -0.04em; color: var(--ceniza); margin-left: -0.04em; /* lava enfriada: decorativa, aria-hidden */
+}
+.anio-texto { grid-column: 1 / span 7; }
+.anio-titulo { font-size: clamp(2.6rem, 5.6vw, 5.8rem); max-width: 15ch; margin-bottom: 36px; font-variation-settings: "wdth" 80; }
+.anio-texto p { color: var(--hueso); font-weight: 480; }
+.anio-foto { grid-column: 8 / -1; }
+.anio-foto picture { aspect-ratio: 4 / 5; }
+.anio-foto figcaption { color: #F1D9CF; }
+
+/* B03 · El hoyo */
+.hoyo-escena {
+  min-height: 100svh; position: relative; overflow: hidden;
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--calle); padding: calc(var(--cab) + 32px) var(--margen) 40px;
+}
+.hoyo-foto { position: absolute; top: 0; bottom: 0; right: 0; width: 60%; }
+.hoyo-texto { position: relative; z-index: 2; grid-column: 1 / span 5; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.hoyo-titulo { font-size: var(--t-h2); max-width: 12ch; font-variation-settings: "wdth" 76; }
+.hoyo-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
+.hoyo-verbo { font-size: clamp(2rem, 3.4vw, 3.4rem); font-variation-settings: "wdth" 130; margin-bottom: 12px; color: var(--hueso); }
+.hoyo-paso p { max-width: 34ch; }
+.hoyo-esquemas { grid-column: 1 / span 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--calle); margin-top: 40px; color: var(--hueso); }
+.hoyo-esquemas .esquema { width: 100%; max-width: 150px; }
+.hoyo-pie { position: absolute; right: var(--margen); bottom: 18px; margin: 0; z-index: 3; background: var(--ceniza); padding: 6px 10px; }
+/* Con la escena activa, los pasos se superponen y entran por turnos. */
+.js-escenas .hoyo-pasos { display: block; position: relative; min-height: 13em; }
+.js-escenas .hoyo-paso { position: absolute; inset: 0 0 auto 0; }
+.js-escenas .hoyo-esquemas { display: none; }
+.js-escenas .hoyo-foto { opacity: 0; }
+
+/* B04 · La noche */
+.noche-escena {
+  min-height: 100svh; position: relative; overflow: hidden;
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--calle); align-items: center; padding: calc(var(--cab) + 32px) var(--margen) 48px;
+  background: var(--ceniza); transition: none;
+}
+.noche-foto { position: absolute; top: 0; bottom: 0; right: 0; width: 56%; }
+.noche-texto { grid-column: 1 / span 5; position: relative; z-index: 2; }
+.noche-titulo { font-size: var(--t-h2); max-width: 12ch; margin-bottom: 36px; font-variation-settings: "wdth" 76; }
+.noche-remate { font-family: var(--f-display); font-weight: 820; font-size: clamp(1.6rem, 2.6vw, 2.6rem); letter-spacing: -0.02em; line-height: 1; margin-top: 32px; color: var(--rocio); font-variation-settings: "wdth" 115; }
+.noche-pie { position: absolute; right: var(--margen); bottom: 18px; margin: 0; z-index: 3; background: var(--ceniza); padding: 6px 10px; }
+/* Con la ceniza viva la noche la cuentan las partículas (alisio y rocío); la foto queda para la versión quieta. */
+/* sin partículas (sin WebGL2 o contexto perdido), la foto del campo acompaña todo el hoyo */
+.js-escenas.sin-ceniza .hoyo-foto { opacity: 1 !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.sin-ceniza) .noche-foto, .js:not(.sin-ceniza) .noche-pie { display: none; }
+}
+
+/* B05 · Las uvas */
+.uvas { padding: var(--hueco) 0 0; overflow: hidden; }
+.marquesina { overflow: hidden; padding: 0.06em 0; }
+.marquesina-pista { display: flex; width: max-content; will-change: transform; }
+.marquesina-pista span {
+  font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 150; font-size: clamp(3.6rem, 11vw, 11rem);
+  line-height: .95; letter-spacing: -0.02em; white-space: nowrap; padding-right: .45em; color: var(--hueso);
+}
+.marquesina-pista span:nth-child(3n+2) { color: var(--gris); }
+.uvas-cuerpo { padding: 120px var(--margen) 0; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--calle); row-gap: 56px; }
+.uvas-titulo { grid-column: 1 / -1; font-size: var(--t-h2); max-width: 18ch; font-variation-settings: "wdth" 80; }
+.uvas-lista { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--calle); }
+.uva { background: var(--ceniza-2); padding: 32px 28px 36px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.uva:nth-child(1) { background: var(--hueso); color: var(--ceniza); }
+.uva-nombre { font-size: clamp(2rem, 3.2vw, 3.2rem); font-variation-settings: "wdth" 70; }
+.uvas-foto { grid-column: 1 / span 6; }
+.uvas-foto picture { aspect-ratio: 3 / 2; }
+.uvas-nota { grid-column: 8 / -1; align-self: center; }
+
+/* B05b · Los más pedidos
+   Sin JS o con movimiento reducido: tres paneles quietos, cada uno con su color, su nombre gigante y su botella.
+   Con escenas: un solo plano fijado; la cortina WebGL pinta color, nombre y botella, y el DOM pone la ficha encima. */
+.top { margin-top: var(--hueco); }
+.top-cabeza { padding: 0 var(--margen) 40px; }
+.top-titulo { font-size: var(--t-h2); font-variation-settings: "wdth" 80; max-width: 14ch; }
+.top-intro { margin: 16px 0 0; max-width: 46ch; }
+.top-lista { list-style: none; margin: 0; padding: 0; }
+.top-vino { background: var(--fondo); color: var(--tinta); padding: clamp(48px, 7vw, 96px) var(--margen); display: grid; gap: 36px; overflow: hidden; }
+.top-visual { display: grid; place-items: center; }
+.top-palabra {
+  grid-area: 1 / 1; margin: 0; max-width: none; font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 50;
+  text-transform: uppercase; line-height: .78; letter-spacing: -0.01em; white-space: nowrap;
+  font-size: min(calc(92vw / var(--letras) / .42), 30rem);
+}
+.top-botella { grid-area: 1 / 1; width: min(62%, 980px); }
+.top-botella img { width: 100%; height: auto; }
+.top-ficha { display: grid; gap: 10px; max-width: 520px; }
+.top-nombre { margin: 0; font-family: var(--f-display); font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.05; font-variation-settings: "wdth" 90; }
+.top-desc { margin: 0; max-width: 44ch; }
+.top-compra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 8px; }
+.top-precio { margin: 0; font-size: 1.25rem; font-weight: 640; font-variant-numeric: tabular-nums; }
+.top-anadir { background: var(--tinta); color: var(--fondo); }
+.top-anadir:hover { background: var(--hueso); color: var(--ceniza); }
+.top-ver { border: 0; background: none; padding: .5em 0; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.top-lienzo, .top-zona, .top-sello, .top-nav { display: none; }
+
+/* --- Escena fijada --- */
+.js-escenas .top-fijo { margin-top: var(--hueco); }
+.js-escenas .top-fijo .top-escena { position: relative; height: 100svh; overflow: hidden; background: var(--ceniza); color: var(--ceniza); }
+/* cada zona toma la tinta del vino que tiene debajo (top.ts la cambia cuando la cortina la cruza) */
+.js-escenas .top-fijo .top-cabeza { color: var(--tono-izq, var(--ceniza)); }
+.js-escenas .top-fijo .top-sello, .js-escenas .top-fijo .top-flechas { color: var(--tono-der, var(--ceniza)); }
+.js-escenas .top-fijo .top-pestanas { color: var(--tono-pes, var(--ceniza)); }
+.js-escenas .top-fijo .top-lienzo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.js-escenas .top-fijo .top-zona { display: block; position: absolute; left: var(--margen); right: var(--margen); top: 19%; bottom: max(23%, 236px); pointer-events: none; }
+.js-escenas .top-fijo .top-cabeza { position: absolute; z-index: 2; top: calc(var(--cab) + 18px); left: var(--margen); padding: 0; }
+.js-escenas .top-fijo .top-titulo { font-size: clamp(1.6rem, 2.6vw, 2.6rem); max-width: none; }
+.js-escenas .top-fijo .top-intro { margin-top: 6px; font-size: var(--t-nota); max-width: 40ch; }
+.js-escenas .top-fijo .top-lista { position: absolute; inset: 0; }
+.js-escenas .top-fijo .top-vino { position: absolute; inset: 0; padding: 0; display: block; opacity: 0; }
+.js-escenas .top-fijo .top-vino.es-activo { opacity: 1; z-index: 1; }
+.js-escenas .top-fijo .top-visual { position: absolute; left: var(--margen); right: var(--margen); top: 19%; bottom: max(23%, 236px); }
+.js-escenas .top-gl .top-vino { background: transparent; opacity: 1; }
+.js-escenas .top-gl .top-visual { opacity: 0; }
+.js-escenas .top-fijo .top-ficha {
+  position: absolute; left: var(--margen); bottom: 28px; width: min(500px, 40vw); gap: 6px;
+  opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .6s var(--curva);
+}
+.js-escenas .top-fijo .es-activo .top-ficha { opacity: 1; transform: none; transition-delay: .08s; }
+.js-escenas .top-fijo .top-vino:not(.es-activo) .top-ficha { pointer-events: none; }
+.js-escenas .top-fijo .top-desc { font-size: var(--t-nota); }
+.js-escenas .top-fijo .top-sello { display: grid; place-items: center; position: absolute; z-index: 2; top: calc(var(--cab) + 14px); right: var(--margen); width: 112px; aspect-ratio: 1; }
+.top-sello svg { grid-area: 1 / 1; width: 100%; height: 100%; fill: currentColor; font: 700 10.5px var(--f-texto); letter-spacing: .08em; }
+.top-sello .top-sello-hoyo { width: 34%; height: auto; fill: currentColor; }
+.js-escenas .top-fijo .top-nav { display: flex; align-items: center; gap: 28px; position: absolute; z-index: 2; right: var(--margen); bottom: 28px; }
+.top-pestanas { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.top-pestana {
+  border: 0; background: none; color: inherit; padding: 8px 0; font: 600 1rem var(--f-texto); cursor: pointer;
+  text-decoration: underline 2px transparent; text-underline-offset: .45em;
+}
+.top-pestana:hover { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
+.top-pestana[aria-current="true"] { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.top-flechas { display: flex; gap: 8px; }
+.top-flecha { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; transition: transform .4s var(--curva); }
+.top-flecha:hover { transform: scale(1.08); }
+.top-flecha[aria-disabled="true"] { opacity: .35; cursor: default; transform: none; }
+/* foco visible sobre cualquier fondo: la tinta de la escena o la del vino, nunca el pámpano global */
+.top-escena :focus-visible { outline-color: currentColor; }
+.top-vino :focus-visible { outline-color: var(--tinta); }
+/* con el teclado dentro de una ficha, esa ficha se ve aunque el scroll aún esté llegando */
+.js-escenas .top-fijo .top-lista:focus-within .top-vino:not(:focus-within) .top-ficha { opacity: 0; }
+.js-escenas .top-fijo .top-vino:focus-within .top-ficha { opacity: 1; transform: none; pointer-events: auto; }
+.top-flecha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* B06 · Tienda */
+.vinos { padding: var(--hueco) var(--margen) 0; }
+.vinos-cabeza { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--calle); align-items: end; margin-bottom: 48px; }
+.vinos-titulo { grid-column: 1 / span 7; font-size: clamp(3.4rem, 12vw, 12rem); font-variation-settings: "wdth" 130; }
+.vinos-intro { grid-column: 8 / -1; margin: 0; }
+.vinos-saltar { display: none; }
+.filtros { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; position: sticky; top: var(--cab); z-index: 5; background: var(--ceniza); padding: 8px 0; }
+.filtro {
+  border: 0; border-radius: 0; background: var(--ceniza-2); color: var(--hueso); padding: .7em 1.05em; font-weight: 560;
+  transition: background-color .25s ease, color .25s ease;
+}
+.filtro:hover { background: var(--ceniza-3); }
+.filtro[aria-pressed="true"] { background: var(--hueso); color: var(--ceniza); }
+.rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--calle); }
+.vino { background: var(--ceniza-2); display: flex; flex-direction: column; min-width: 0; }
+.vino[hidden] { display: none; }
+.vino-abrir { border: 0; padding: 0; background: var(--ceniza-3); display: block; overflow: hidden; }
+.vino-abrir img { width: 100%; aspect-ratio: 480 / 510; object-fit: contain; padding: 6% 4% 0; transition: transform .7s var(--curva); }
+.vino-abrir:hover img { transform: translateY(-6px) scale(1.03); }
+/* experiencias: foto del lugar a sangre, no un producto recortado */
+.vino-abrir.es-foto img { object-fit: cover; padding: 0; }
+.vino-abrir.es-foto:hover img { transform: scale(1.04); }
+.ficha-img.es-foto { padding: 0; }
+.ficha-img.es-foto img { max-width: none; height: 100%; object-fit: cover; }
+.vino-texto { padding: 20px 20px 0; flex: 1; }
+.vino-nombre { font-size: clamp(1.3rem, 1.6vw, 1.6rem); line-height: 1; font-variation-settings: "wdth" 88; margin-bottom: 8px; }
+.vino-estilo { font-size: var(--t-nota); color: var(--gris); margin-bottom: 12px; }
+.vino-resumen { font-size: 1rem; }
+.vino-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 20px; }
+.vino-precio { margin: 0; font-family: var(--f-display); font-weight: 820; font-size: 1.45rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.vino-aviso { display: block; font-family: var(--f-texto); font-weight: 520; font-size: .82rem; letter-spacing: 0; color: var(--gris); }
+.vino-asistente { grid-column: span 2; background: var(--pampano); color: var(--ceniza); padding: 32px; justify-content: space-between; gap: 24px; }
+.vino-asistente-titular { font-size: clamp(2.4rem, 4.4vw, 4.6rem); font-variation-settings: "wdth" 110; }
+.vino-asistente p { font-weight: 520; max-width: 40ch; }
+.vino-asistente-preguntas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.enlace-pregunta { border: 0; border-radius: 0; background: var(--ceniza); color: var(--hueso); padding: .8em 1em; font-weight: 600; transition: transform .4s var(--curva); }
+.enlace-pregunta:hover { transform: translateY(-2px); color: var(--pampano); }
+
+/* B07 · Visitas */
+.visitas { padding: var(--hueco) var(--margen) 0; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--calle); row-gap: 40px; align-items: start; }
+.visitas-foto { grid-column: 1 / span 7; position: sticky; top: calc(var(--cab) + 20px); }
+.visitas-foto picture { aspect-ratio: 4 / 3; }
+.visitas-texto { grid-column: 8 / -1; }
+.visitas-titulo { font-size: clamp(2.6rem, 5.6vw, 5.8rem); max-width: 13ch; margin-bottom: 32px; font-variation-settings: "wdth" 80; }
+.vivo { font-family: var(--f-display); font-weight: 760; font-size: clamp(1.35rem, 1.9vw, 1.8rem); line-height: 1.12; letter-spacing: -0.015em; max-width: 24ch; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 100; }
+.vivo strong { color: var(--pampano); font-weight: 860; }
+.experiencias { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 8px; }
+.experiencia { background: var(--ceniza-2); padding: 22px; display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; align-items: end; }
+.experiencia h3 { font-size: clamp(1.35rem, 1.7vw, 1.7rem); line-height: 1; margin-bottom: 10px; font-variation-settings: "wdth" 90; }
+.experiencia p { font-size: .98rem; margin: 0; }
+.experiencia > div { grid-column: 1 / -1; }
+.experiencia-precio { font-family: var(--f-display); font-weight: 820; font-size: 1.6rem !important; letter-spacing: -0.02em; }
+.experiencia-precio span { font-family: var(--f-texto); font-weight: 450; font-size: .9rem; letter-spacing: 0; color: var(--gris); }
+
+/* B08 · Club */
+.club { padding: var(--hueco) var(--margen); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--calle); row-gap: 40px; align-items: center; }
+.club-texto { grid-column: 1 / span 6; }
+.club-titulo { font-size: clamp(3.4rem, 10vw, 10rem); font-variation-settings: "wdth" 120; margin-bottom: 36px; max-width: 7ch; }
+.club-accion { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.club-nota { margin: 0; color: var(--gris); font-size: var(--t-nota); }
+.club-foto { grid-column: 8 / -1; }
+.club-foto picture { aspect-ratio: 4 / 5; }
+
+/* Pie */
+.pie { padding: 40px var(--margen) 28px; background: var(--ceniza); z-index: 2; }
+.pie-marca {
+  position: relative; margin: 0 0 48px; max-width: none; text-align: center; user-select: none;
+  font-family: var(--f-display); font-weight: 900; font-variation-settings: "wdth" 150; line-height: .78;
+  font-size: 19.5vw; letter-spacing: -0.03em; color: var(--ceniza-3); overflow: hidden;
+}
+.pie-marca::before { content: "TEFRA"; display: block; }
+.pie-marca::after {
+  content: "TEFRA"; position: absolute; inset: 0; color: var(--hueso);
+  -webkit-mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000 0, #000 9vw, transparent 18vw); /* máscara del cursor */
+  mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000 0, #000 9vw, transparent 18vw); /* máscara del cursor */
+  opacity: var(--luz, 0); transition: opacity .4s ease;
+}
+.pie-columnas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--calle); margin-bottom: 40px; }
+.pie-titulo { font-size: 1.3rem; font-variation-settings: "wdth" 120; margin-bottom: 14px; letter-spacing: -0.01em; line-height: 1; }
+.pie-columnas p { font-size: .98rem; }
+.pie-creditos { font-size: .84rem; color: var(--gris); max-width: 64ch; }
+
+/* Ficha rápida */
+.ficha {
+  width: min(1040px, 94vw); max-width: none; max-height: 92dvh; padding: 0; border: 0; border-radius: 0;
+  background: var(--ceniza-2); color: var(--hueso); grid-template-columns: 1fr 1.1fr; overflow: auto;
+}
+.ficha[open] { display: grid; animation: subir .5s var(--curva); }
+.ficha::backdrop { background: rgb(8 7 6 / .8); }
+.ficha-img { background: var(--ceniza-3); display: grid; place-items: center; padding: 32px; }
+.ficha-img img { width: 100%; max-width: 420px; }
+.ficha-cuerpo { padding: 36px 36px 32px; display: flex; flex-direction: column; gap: 14px; }
+.ficha-cerrar { align-self: flex-end; border: 0; background: var(--ceniza-3); padding: .6em 1em; font-weight: 600; }
+.ficha-cerrar:hover { background: var(--hueso); color: var(--ceniza); }
+.ficha-nombre { font-size: clamp(2rem, 3.6vw, 3.4rem); font-variation-settings: "wdth" 84; }
+.ficha-estilo { color: var(--gris); margin: 0; }
+.ficha-datos { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 6px 0; font-size: .96rem; }
+.ficha-datos dt { color: var(--gris); }
+.ficha-datos dd { margin: 0; }
+.ficha-pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 12px; }
+.ficha-precio { margin: 0; font-family: var(--f-display); font-weight: 860; font-size: 2rem; letter-spacing: -0.02em; }
+.ficha .enlace { align-self: flex-start; font-size: .96rem; }
+@keyframes subir { from { opacity: 0; transform: translateY(16px); } }
+
+/* Aviso de carrito */
+.aviso-carrito {
+  position: fixed; right: var(--margen); bottom: 18px; z-index: 40; display: flex; align-items: center; gap: 16px;
+  background: var(--hueso); color: var(--ceniza); padding: 14px 16px 14px 18px; font-weight: 560; max-width: min(460px, calc(100vw - 2 * var(--margen)));
+  animation: subir .45s var(--curva);
+}
+.aviso-carrito[hidden] { display: none; }
+.aviso-carrito .enlace { font-weight: 700; white-space: nowrap; }
+
+/* Asistente: pieza de la web (DESIGN.md, ficha del panel) */
+asistente-compras {
+  --ac-fondo: #141210; --ac-superficie: #201d1a; --ac-tinta: #E8E5E0; --ac-tinta-suave: #A39C92;
+  --ac-acento: #C5E04E; --ac-sobre-acento: #0E0D0C; --ac-velo: rgb(8 7 6 / 0.78);
+  --ac-radio: 0px; --ac-radio-boton: 0px;
+  --ac-fuente: "Archivo Variable", system-ui, sans-serif; --ac-fuente-display: "Anybody Variable", "Archivo Variable", sans-serif;
+  --ac-ancho: min(1080px, 94vw); --ac-curva: cubic-bezier(.16, 1, .3, 1);
+  /* las fotos de producto son verticales y recortadas: se muestran enteras */
+  --ac-img-ajuste: contain; --ac-img-proporcion: 4 / 3; --ac-img-fondo: #24211E; --ac-img-relleno: 10px 0 0;
+}
+
+/* Letras del titular (SplitText) */
+.letra { display: inline-block; }
+
+/* ---------- Tableta ---------- */
+@media (max-width: 1199px) {
+  .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  :root { --cab: 58px; }
+  .cabecera { gap: 12px; }
+  .cabecera-nav { display: none; }
+  .cabecera-acciones { margin-left: auto; }
+  .atajo { display: none; }
+  .gancho { grid-template-columns: minmax(0, 1fr); padding-bottom: 28px; align-content: end; }
+  .gancho-texto, .buscador { grid-column: 1 / -1; }
+  .gancho-titular { font-size: clamp(2.1rem, 9vw, 3.4rem); }
+  .gancho-marca { font-size: 19vw; align-self: start; margin-top: 12svh; }
+  .buscador { padding: 16px; }
+  .anio, .visitas, .club, .uvas-cuerpo, .vinos-cabeza { grid-template-columns: minmax(0, 1fr); }
+  .anio > *, .visitas > *, .club > *, .uvas-cuerpo > *, .vinos-cabeza > * { grid-column: 1 / -1 !important; }
+  .anio { min-height: 0; }
+  .anio-foto picture { aspect-ratio: 4 / 3; }
+  .hoyo-escena, .noche-escena { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .hoyo-texto, .noche-texto { grid-column: 1 / -1; }
+  .hoyo-foto, .noche-foto { width: 100%; top: auto; height: 46%; }
+  .noche-escena { align-items: start; }
+  .hoyo-esquemas { gap: 10px; }
+  .js-escenas .hoyo-pasos { min-height: 11em; }
+  .hoyo-esquemas { grid-column: 1 / -1; }
+  /* sin escena (movimiento reducido o sin JS), la foto va debajo, en el flujo */
+  html:not(.js-escenas) .hoyo-foto, html:not(.js-escenas) .noche-foto { position: relative; order: 5; width: auto; height: auto; margin: 32px calc(-1 * var(--margen)) 0; }
+  html:not(.js-escenas) .hoyo-foto picture, html:not(.js-escenas) .noche-foto picture { aspect-ratio: 4 / 5; }
+  html:not(.js-escenas) .hoyo-pie, html:not(.js-escenas) .noche-pie { position: static; order: 6; margin-top: 10px; }
+  .uvas-lista { grid-template-columns: 1fr; }
+  .uva { min-height: 0; gap: 20px; }
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .vinos-saltar { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; font-weight: 560; }
+  .vino-texto { padding: 14px 14px 0; }
+  .vino-resumen { display: none; }
+  .vino-pie { flex-direction: column; align-items: stretch; padding: 12px 14px 14px; }
+  .vino-pie .btn { justify-content: center; }
+  .vino-asistente { padding: 24px; }
+  .visitas-foto { position: relative; top: 0; }
+  .ficha[open] { grid-template-columns: 1fr; }
+  .ficha-img { padding: 16px; }
+  .ficha-img img { max-width: 220px; }
+  .ficha-cuerpo { padding: 20px; }
+  .pie-columnas { grid-template-columns: 1fr; }
+  .hud { display: none; }
+  /* los más pedidos: en móvil la botella se pone de pie sobre el nombre en vertical */
+  .top-botella { width: 88%; }
+  .js-escenas .top-fijo .top-zona, .js-escenas .top-fijo .top-visual { top: calc(var(--cab) + 62px); bottom: 268px; }
+  .js-escenas .top-fijo .top-cabeza { top: calc(var(--cab) + 14px); right: calc(var(--margen) + 76px); }
+  .js-escenas .top-fijo .top-titulo { font-size: 1.45rem; }
+  .js-escenas .top-fijo .top-intro { display: none; }
+  .js-escenas .top-fijo .top-sello { width: 68px; top: calc(var(--cab) + 6px); }
+  .js-escenas .top-fijo .top-ficha { right: var(--margen); width: auto; bottom: 82px; }
+  .js-escenas .top-fijo .top-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .js-escenas .top-fijo .top-nombre { font-size: 1.3rem; }
+  .js-escenas .top-fijo .top-nav { left: var(--margen); bottom: 16px; justify-content: space-between; gap: 12px; }
+  .top-pestanas { gap: 14px; }
+  .top-flecha { width: 44px; height: 44px; }
+}
+@media (max-width: 520px) {
+  .cabecera-preguntar .etq-larga { display: none; }
+  .filtros { position: static; gap: 6px; }
+  .filtro { white-space: nowrap; padding: .6em .8em; font-size: .95rem; }
+  .vino-asistente { grid-column: 1 / -1; }
+  .experiencia { grid-template-columns: 1fr; }
+}
+
+/* ---------- Movimiento reducido: todo visible y quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .marquesina { padding: 0 var(--margen); }
+  .marquesina-pista { flex-wrap: wrap; width: auto; gap: 0 .4em; }
+  .marquesina-pista span { font-size: clamp(2.4rem, 7vw, 5rem); padding-right: .35em; overflow-wrap: anywhere; white-space: normal; }
+  .marquesina-pista span:nth-child(n+4) { display: none; }
+  .noche-foto { --duo-sombra: #02060B; --duo-luz: #5F82AD; }
+  .anio-cifra { font-variation-settings: "YEAR" 2015; }
+  /* el estado en vivo ya está, completo, en la sección de visitas */
+  .hud { display: none; }
+}
