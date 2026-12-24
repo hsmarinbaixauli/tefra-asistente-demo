@@ -14,7 +14,7 @@ Es un asistente de compras para una tienda de vino online. Funciona con un model
 
 ![Demo: un cliente escribe «Quiero un tinto para una barbacoa, hasta 25€»; el asistente le recomienda Zoco Listán Negro 2024 (22,90 €) en una tarjeta de producto y el cliente lo añade al carrito, que muestra el total y el botón de finalizar compra](docs/demo.gif)
 
-*Solo va acelerada la espera de la respuesta del modelo (×6: unos 5 s se ven en menos de 1 s). La escritura y la lectura de las tarjetas van a velocidad real.*
+*Van aceleradas la escritura (×4) y la espera de la respuesta del modelo (×6: unos 5 s se ven en menos de 1 s). La lectura de las tarjetas y el carrito van a velocidad real.*
 
 *English: [README.md](README.md)*
 

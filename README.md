@@ -14,7 +14,7 @@ A shopping assistant for an online wine shop. It runs on a local model (Gemma 4 
 
 ![Demo: a customer types "I want a red wine for a barbecue, up to 25 €"; the assistant recommends Zoco Listán Negro 2024 (22.90 €) on a product card, and the customer adds it to the cart, which shows the total and a checkout button](docs/demo.gif)
 
-*Only the wait for the model's reply is sped up (6×: about 5 s shown in under 1 s). Typing and reading the cards play at real speed.*
+*Typing (4×) and the wait for the model's reply (6×: about 5 s shown in under 1 s) are sped up. Reading the cards and the cart play at real speed.*
 
 *Español: [README.es.md](README.es.md)*
 
