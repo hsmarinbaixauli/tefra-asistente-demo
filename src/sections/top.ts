@@ -3,9 +3,9 @@
 // balanceándose. Las pestañas y las flechas solo mueven el scroll: el scroll es la única fuente de verdad.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, marcadores, vh, type Ctx } from '../ctx';
+import { $, $$, fijar, type Ctx } from '../ctx';
 import { beats } from '../scroll-map';
-import { Cortina } from '../fx/cortina';
+import type { Cortina } from '../fx/cortina';
 
 const suave = gsap.parseEase('power2.inOut');
 
@@ -33,26 +33,29 @@ export function initTop(ctx: Ctx) {
     sucio = true;
   };
   let cortina: Cortina | null = null;
-  try {
-    cortina = new Cortina(lienzo, vinos.map((li) => ({
-      palabra: li.dataset.palabra!, fondo: li.dataset.fondo!, tinta: li.dataset.tinta!, img: li.querySelector('img')!,
-    })), b, '"Anybody Variable", "Archivo Variable", sans-serif', alCambiarGl);
-    glVivo = true;
-    // tres botellas de ~35 KB: se piden ya para que estén cuando llegue la escena
-    vinos.forEach((li) => { const img = li.querySelector('img'); if (img) img.loading = 'eager'; });
-  } catch (e) {
-    if (import.meta.env.DEV) console.warn('[top] sin WebGL2: fundido entre vinos', e);
-    cortina = null;
-  }
+  // La cortina se descarga y se compila cuando la escena está a tres pantallas: no frena el arranque.
+  let montada = true;
+  const cerca = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    cerca.disconnect();
+    vinos.forEach((li) => { li.querySelector('img')!.loading = 'eager'; });
+    try {
+      const fx = await import('../fx/cortina');
+      if (!montada) return;
+      cortina = new fx.Cortina(lienzo, vinos.map((li) => ({
+        palabra: li.dataset.palabra!, fondo: li.dataset.fondo!, tinta: li.dataset.tinta!, img: li.querySelector('img')!,
+      })), b, '"Anybody Variable", "Archivo Variable", sans-serif', alCambiarGl);
+      alCambiarGl(true);
+      medir();
+    } catch (err) {
+      if (import.meta.env.DEV) console.warn('[top] sin WebGL2: fundido entre vinos', err);
+    }
+  }, { rootMargin: '300% 0px' });
   sec.classList.add('top-fijo');
-  if (glVivo) sec.classList.add('top-gl');
 
   const estado = { p: 0 };
   const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: sec, start: 'top top', end: vh(ctx.movil ? b.durationVh.mobile : b.durationVh.desktop),
-      pin: escena, scrub: b.scrub, markers: marcadores, invalidateOnRefresh: true,
-    },
+    scrollTrigger: { ...fijar(sec, b.durationVh, ctx), scrub: b.scrub },
   });
   tl.to(estado, { p: 1, ease: 'none', duration: 1 });
 
@@ -115,7 +118,7 @@ export function initTop(ctx: Ctx) {
   const medir = () => {
     if (!cortina) return;
     const r = lienzo.getBoundingClientRect(), z = zonaEl.getBoundingClientRect();
-    cortina.medir({ x: z.left - r.left, y: z.top - r.top, w: z.width, h: z.height }, ctx.movil);
+    cortina.medir({ x: z.left - r.left, y: z.top - r.top, w: z.width, h: z.height }, ctx.movil && z.height > z.width);
     sucio = true;
     tick();
   };
@@ -129,7 +132,8 @@ export function initTop(ctx: Ctx) {
     },
   });
   ScrollTrigger.addEventListener('refresh', medir);
-  medir();
+  tick();
+  cerca.observe(sec);
 
   // pestañas, flechas y foco: llevan el scroll a la parada de cada vino
   const ir = (i: number) => {
@@ -154,6 +158,8 @@ export function initTop(ctx: Ctx) {
   escena.addEventListener('focusin', alEnfocar);
 
   return () => {
+    montada = false;
+    cerca.disconnect();
     escena.removeEventListener('click', alPulsar);
     escena.removeEventListener('focusin', alEnfocar);
     ScrollTrigger.removeEventListener('refresh', medir);

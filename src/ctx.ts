@@ -9,6 +9,11 @@ export type Ctx = {
 };
 
 export const marcadores = import.meta.env.DEV && location.search.includes('marcadores');
-export const vh = (n: number) => () => `+=${Math.round((innerHeight * n) / 100)}`;
+/** Escena fijada: la fija el CSS (position: sticky), así que no salta al entrar ni al salir, tampoco con el dedo.
+ *  Aquí solo se anota su recorrido, en % de la altura de la ventana, y se devuelve el ScrollTrigger que lo lee. */
+export function fijar(sec: HTMLElement, durationVh: { desktop: number; mobile: number }, ctx: Ctx) {
+  sec.style.setProperty('--recorrido', String(ctx.movil ? durationVh.mobile : durationVh.desktop));
+  return { trigger: sec, start: 'top top', end: 'bottom bottom', markers: marcadores };
+}
 export const $ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = document) => raiz.querySelector<T>(sel);
 export const $$ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = document) => [...raiz.querySelectorAll<T>(sel)];

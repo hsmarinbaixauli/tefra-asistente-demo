@@ -7,7 +7,7 @@ const VS = /* glsl */ `#version 300 es
 precision highp float;
 in vec3 aS0; in vec3 aS1; in vec3 aS2; in vec3 aS3; in vec3 aS4; in vec3 aS5; in vec3 aS6;
 in vec4 aSeed;
-uniform float uMorph, uTime, uAspect, uPoint, uDpr, uNight, uZoom, uAlpha;
+uniform float uMorph, uTime, uAspect, uPoint, uDpr, uNight, uAlpha;
 uniform vec2 uPointer, uViento;
 uniform vec3 uAsh, uStone, uVine, uDew, uBrasa;
 out vec3 vColor; out float vAlpha; out float vHalo;
@@ -63,9 +63,8 @@ void main() {
   // Respiración mínima en reposo.
   p += vec2(sin(uTime * 0.9 + aSeed.x * 60.0), cos(uTime * 0.8 + aSeed.y * 50.0)) * 0.0035;
   // El cursor aparta la ceniza.
-  vec2 d = p - uPointer; float dist = length(d * vec2(1.0, 1.0));
+  vec2 d = p - uPointer; float dist = length(d);
   p += normalize(d + 1e-5) * smoothstep(0.22, 0.0, dist) * 0.07;
-  p *= uZoom;
   gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);
 
   float ti = t < 0.5 ? a.z : b.z;
@@ -102,13 +101,17 @@ void main() {
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
-export type OpcionesCeniza = { n?: number; fuente: string; colores: { ash: string; stone: string; vine: string; dew: string; brasa: string } };
+/** Dónde está el texto de cada escena (px desde arriba y desde la izquierda, con la escena ya fijada): la ceniza lo esquiva. */
+export type Medidas = { marcaY: number; marcaAlto: number; suelo: number; derecha: number };
+export type OpcionesCeniza = {
+  n: number; fuente: string; medir: () => Medidas;
+  colores: { ash: string; stone: string; vine: string; dew: string; brasa: string };
+};
 const FORMAS = 7;
 
 export class Ceniza {
   morph = 0;
   noche = 0;
-  zoom = 1;
   alpha = 1;
   #gl: WebGL2RenderingContext;
   #prog!: WebGLProgram;
@@ -122,7 +125,6 @@ export class Ceniza {
   #aspect = 1;
   #puntero = [9, 9];
   #punteroObj = [9, 9];
-  #ro: ResizeObserver;
   #queria = false;
   #plazo = 0;
 
@@ -133,13 +135,12 @@ export class Ceniza {
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
     if (!gl) throw new Error('Sin WebGL2');
     this.#gl = gl;
-    this.#n = op.n ?? 12000;
+    this.#n = op.n;
     this.#compilar();
-    this.#ro = new ResizeObserver(() => this.#redimensionar());
-    this.#ro.observe(canvas);
     this.#redimensionar(true);
+    new ResizeObserver(() => this.#redimensionar()).observe(canvas);
     window.addEventListener('pointermove', this.#mover, { passive: true });
-    window.addEventListener('pointerleave', this.#salir);
+    document.documentElement.addEventListener('pointerleave', this.#salir);
     // Si el sistema retira el contexto (móvil en segundo plano), se rehace al volver.
     // Si no vuelve en unos segundos, se avisa (evento 'ceniza:perdida') para enseñar las fotos de respaldo.
     canvas.addEventListener('webglcontextlost', (e) => {
@@ -156,7 +157,7 @@ export class Ceniza {
   #salir = () => { this.#punteroObj = [9, 9]; };
   #mover = (e: PointerEvent) => {
     const r = this.canvas.getBoundingClientRect();
-    this.#punteroObj = [((e.clientX - r.left) / r.width * 2 - 1) * this.#aspect / this.zoom, (-(e.clientY - r.top) / r.height * 2 + 1) / this.zoom];
+    this.#punteroObj = [((e.clientX - r.left) / r.width * 2 - 1) * this.#aspect, -(e.clientY - r.top) / r.height * 2 + 1];
   };
 
   #compilar() {
@@ -171,7 +172,7 @@ export class Ceniza {
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link');
     this.#prog = p;
-    for (const k of ['uMorph', 'uTime', 'uAspect', 'uPoint', 'uDpr', 'uNight', 'uZoom', 'uAlpha', 'uPointer', 'uViento', 'uAsh', 'uStone', 'uVine', 'uDew', 'uBrasa']) this.#u[k] = gl.getUniformLocation(p, k);
+    for (const k of ['uMorph', 'uTime', 'uAspect', 'uPoint', 'uDpr', 'uNight', 'uAlpha', 'uPointer', 'uViento', 'uAsh', 'uStone', 'uVine', 'uDew', 'uBrasa']) this.#u[k] = gl.getUniformLocation(p, k);
     this.#vao = gl.createVertexArray()!;
     gl.bindVertexArray(this.#vao);
     this.#bufs = [];
@@ -189,14 +190,17 @@ export class Ceniza {
 
   #formas(): Forma[] {
     const n = this.#n, a = this.#aspect, movil = a < 0.9;
+    const m = this.#medidas, y = (px: number) => 1 - (2 * px) / this.#h, x = (px: number) => ((2 * px) / this.#w - 1) * a;
     // En móvil el texto ocupa la mitad de arriba: las formas viven abajo. En escritorio, a la derecha.
-    const r = movil ? 0.33 : 0.62, cx = movil ? 0 : a * 0.32, cy = movil ? -0.45 : 0;
-    const campo = movil ? formaCampo(n, a, -Infinity, -0.12, 0.2) : formaCampo(n, a, -a * 0.18);
+    const techo = Math.min(movil ? -0.02 : 1, y(m.suelo) - 0.05); // por debajo del último renglón
+    const r = movil ? Math.min(0.33, (techo + 1) * 0.36) : 0.62;
+    const cx = movil ? 0 : a * 0.32, cy = movil ? Math.min(-0.45, techo - r * 1.3) : 0;
+    const campo = movil ? formaCampo(n, a, -Infinity, techo - 0.1, 0.2) : formaCampo(n, a, Math.max(-a * 0.18, x(m.derecha) + 0.13), Infinity, 0.26);
     // el alisio sopla por la misma zona que ocupa el campo, sin pasar por debajo del texto
-    this.#zona = movil ? { x0: -a * 1.08, x1: a * 1.08, y0: -1.05, y1: -0.16 } : { x0: -a * 0.16, x1: a * 1.08, y0: -1.0, y1: 0.98 };
+    this.#zona = movil ? { x0: -a * 1.08, x1: a * 1.08, y0: -1.05, y1: techo - 0.14 } : { x0: Math.max(-a * 0.16, x(m.derecha) + 0.05), x1: a * 1.08, y0: -1.0, y1: 0.98 };
     const viento = formaViento(campo, this.#zona);
     return [
-      formaTexto(n, 'TEFRA', this.op.fuente, a, movil ? 0.42 : 0.56, 0, movil ? 0.3 : 0.26),
+      formaTexto(n, 'TEFRA', this.op.fuente, a, Math.min(movil ? 0.42 : 0.56, (2 * m.marcaAlto) / this.#h), y(m.marcaY)),
       formaNube(n, a),
       formaHoyo(n, r, cx, cy),
       formaZoco(n, r, cx, cy),
@@ -207,6 +211,7 @@ export class Ceniza {
   }
 
   #zona: Zona = { x0: -1, x1: 1, y0: -1, y1: 1 };
+  #medidas!: Medidas;
   #ultimo = '';
   #w = 0;
   #h = 0;
@@ -220,7 +225,8 @@ export class Ceniza {
     this.#gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     this.#aspect = w / h;
     // Las formas dependen de la proporción; en móvil la barra de direcciones cambia el alto sin cambiar el diseño.
-    const clave = `${Math.round(this.#aspect * 10)}`;
+    this.#medidas = this.op.medir();
+    const clave = [Math.round(this.#aspect * 10), ...Object.values(this.#medidas).map((v) => Math.round(v / 8))].join();
     if (forzar || clave !== this.#ultimo) {
       this.#ultimo = clave;
       const gl = this.#gl;
@@ -228,10 +234,7 @@ export class Ceniza {
     }
   }
 
-  /** Vuelve a muestrear la marca (cuando la fuente ya ha cargado). */
-  rehacer() { this.#redimensionar(true); }
-
-  dibujar() {
+  #dibujar() {
     const gl = this.#gl, u = this.#u;
     const t = (performance.now() - this.#t0) / 1000;
     this.#puntero[0] += (this.#punteroObj[0] - this.#puntero[0]) * 0.12;
@@ -241,7 +244,7 @@ export class Ceniza {
     gl.useProgram(this.#prog); gl.bindVertexArray(this.#vao);
     gl.uniform1f(u.uMorph, this.morph); gl.uniform1f(u.uTime, t); gl.uniform1f(u.uAspect, this.#aspect);
     gl.uniform1f(u.uPoint, this.#aspect < 0.9 ? 2.2 : 2.6); gl.uniform1f(u.uDpr, Math.min(window.devicePixelRatio || 1, 2));
-    gl.uniform1f(u.uNight, this.noche); gl.uniform1f(u.uZoom, this.zoom); gl.uniform1f(u.uAlpha, this.alpha);
+    gl.uniform1f(u.uNight, this.noche); gl.uniform1f(u.uAlpha, this.alpha);
     gl.uniform2f(u.uPointer, this.#puntero[0], this.#puntero[1]);
     gl.uniform2f(u.uViento, this.#zona.x0, this.#zona.x1);
     const c = this.op.colores;
@@ -249,9 +252,8 @@ export class Ceniza {
     gl.drawArrays(gl.POINTS, 0, this.#n);
   }
 
-  #bucle = () => { this.dibujar(); this.#raf = requestAnimationFrame(this.#bucle); };
+  #bucle = () => { this.#dibujar(); this.#raf = requestAnimationFrame(this.#bucle); };
   play() { if (this.#vivo) return; this.#vivo = true; this.#raf = requestAnimationFrame(this.#bucle); }
   /** Detiene el bucle y limpia el lienzo: fuera de sus escenas no debe quedar ningún fotograma congelado. */
   pause() { if (!this.#vivo) return; this.#vivo = false; cancelAnimationFrame(this.#raf); const gl = this.#gl; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
-  destroy() { this.pause(); this.#ro.disconnect(); window.removeEventListener('pointermove', this.#mover); window.removeEventListener('pointerleave', this.#salir); }
 }

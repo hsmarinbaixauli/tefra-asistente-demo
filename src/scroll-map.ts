@@ -1,4 +1,4 @@
-// Fuente única de duraciones y puntos de cada beat (docs/scroll-map.md).
+// Fuente única de duraciones y puntos de cada beat.
 // Las duraciones van en % de la altura de la ventana (100 = una pantalla de scroll).
 // Los tramos [inicio, fin] van en progreso 0-1 de la escena fijada.
 export const beats = {
@@ -59,7 +59,7 @@ export const beats = {
   vigiaCeniza: { start: 'top bottom', end: 'bottom bottom' },
   // el HUD acompaña la historia del hoyo a las uvas
   hud: { start: 'top 40%', end: 'top 80%' },
-  relevo: { sale: 0.04, entra: 0.05, antes: 0.02, despues: 0.01, y: 28 }, // cambio de verbo en el hoyo
+  relevo: { sale: 0.04, entra: 0.05, antes: 0.02, despues: 0.02, y: 28 }, // cambio de verbo en el hoyo
   ganchoSalida: { yPercent: -18, opacidadHasta: 0.7, zoom: 1.12 },
   anioCifra: { scrub: 0.4, y: [-6, 8] as const },
   lenis: { lerp: 0.11, offset: -56 },

@@ -6,6 +6,7 @@ import { datos } from '../sections/tienda';
 type Linea = { id: string; cantidad: number };
 type Asistente = HTMLElement & {
   abrir(p?: string): Promise<void>; abrirCarrito(): Promise<void>; anadir(id: string, n?: number): void; carrito: Linea[];
+  respaldo?: () => Promise<Iterable<unknown>>;
 };
 
 export const asistente = () => document.querySelector('asistente-compras') as Asistente | null;
@@ -33,7 +34,10 @@ export function initCarrito(_ctx: Ctx) {
     boton?.setAttribute('aria-label', `Carrito, ${n} ${n === 1 ? 'artículo' : 'artículos'}`);
   };
 
-  customElements.whenDefined('asistente-compras').then(() => pintar(asistente()?.carrito || [], false));
+  // Si la API no responde (por ejemplo, en un alojamiento estático), el carrito sigue con el catálogo de la web.
+  const panel = asistente();
+  if (panel) panel.respaldo = async () => (await datos()).values();
+  pintar(panel?.carrito || [], false);
 
   addEventListener('asistente:carrito', async (e) => {
     const lineas = (e as CustomEvent<Linea[]>).detail || [];
