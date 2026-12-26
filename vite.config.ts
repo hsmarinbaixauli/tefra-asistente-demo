@@ -14,6 +14,8 @@ const FILTRO: Record<string, string> = {
   Experiencia: 'experiencias',
 };
 const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+// En tarjetas estrechas, el punto medio no empieza renglón y los adverbios largos pueden partirse («natural-mente»).
+const nombre = (p: Producto) => esc(p.nombre).replaceAll(' · ', '\u00a0· ').replace(/(\p{L}{5,})mente\b/gu, '$1\u00admente');
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
 function estilo(p: Producto) {
@@ -34,7 +36,7 @@ function tarjeta(p: Producto) {
     <img src="${esc(p.imagen)}" alt="" width="480" height="510" loading="lazy" decoding="async">
   </button>
   <div class="vino-texto">
-    <h3 class="vino-nombre">${esc(p.nombre)}</h3>
+    <h3 class="vino-nombre">${nombre(p)}</h3>
     <p class="vino-estilo">${esc(estilo(p))}</p>
     <p class="vino-resumen">${esc(p.resumen)}</p>
   </div>
@@ -61,7 +63,7 @@ function topVino(p: Producto, t: (typeof TOP)[number]) {
     <picture class="top-botella"><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="/assets/top/${t.img}-700.webp" srcset="${set('webp')}" sizes="${sizes}" width="1095" height="315" alt="" loading="lazy" decoding="async"></picture>
   </div>
   <div class="top-ficha">
-    <h3 class="top-nombre">${esc(p.nombre)}</h3>
+    <h3 class="top-nombre">${nombre(p)}</h3>
     <p class="top-desc"><strong>${t.etiqueta}.</strong> ${esc(p.resumen)}</p>
     <div class="top-compra">
       <p class="top-precio">${eur.format(p.precio)}</p>
@@ -120,8 +122,22 @@ function tienda(): Plugin {
   };
 }
 
+// Las dos fuentes del primer pantallazo se piden desde el HTML, sin esperar a que el CSS las descubra.
+function fuentesPrimero(): Plugin {
+  return {
+    name: 'tefra-fuentes',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, { bundle }) {
+        const fuentes = Object.keys(bundle ?? {}).filter((f) => /(anybody|archivo)-latin-.*\.woff2$/.test(f));
+        return fuentes.map((f) => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${f}`, crossorigin: '' }, injectTo: 'head' as const }));
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [tienda(), asistente()],
+  plugins: [tienda(), fuentesPrimero(), asistente()],
   server: { port: 4000, strictPort: true },
   preview: { port: 4001, strictPort: true },
   build: { target: 'es2022', assetsInlineLimit: 0, rolldownOptions: { checks: { pluginTimings: false } } },

@@ -19,7 +19,7 @@ function ahoraEnLaFinca(fecha = new Date()) {
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
-export function estadoVisitas(fecha = new Date()) {
+function estadoVisitas(fecha = new Date()) {
   const { dia, min, hora } = ahoraEnLaFinca(fecha);
   if (hayVisita(dia)) {
     const enCurso = SALIDAS.find((s) => min >= s && min < s + DURA);
@@ -58,7 +58,7 @@ export function initVivo() {
 
   // El HUD acompaña la historia (del hoyo a las uvas) y desaparece en la tienda, para no tapar ningún botón.
   if (hud) ScrollTrigger.create({
-    trigger: '#hoyo', start: beats.hud.start, endTrigger: '#favoritos', end: beats.hud.end, refreshPriority: -1,
+    trigger: '#hoyo', start: beats.hud.start, endTrigger: '#favoritos', end: beats.hud.end,
     onToggle: (s) => hud.classList.toggle('visible', s.isActive),
   });
 }

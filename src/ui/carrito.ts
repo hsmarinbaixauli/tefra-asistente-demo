@@ -6,6 +6,7 @@ import { datos } from '../sections/tienda';
 type Linea = { id: string; cantidad: number };
 type Asistente = HTMLElement & {
   abrir(p?: string): Promise<void>; abrirCarrito(): Promise<void>; anadir(id: string, n?: number): void; carrito: Linea[];
+  respaldo?: () => Promise<Iterable<unknown>>;
 };
 
 export const asistente = () => document.querySelector('asistente-compras') as Asistente | null;
@@ -33,7 +34,10 @@ export function initCarrito(_ctx: Ctx) {
     boton?.setAttribute('aria-label', `Carrito, ${n} ${n === 1 ? 'artículo' : 'artículos'}`);
   };
 
-  customElements.whenDefined('asistente-compras').then(() => pintar(asistente()?.carrito || [], false));
+  // Si la API no responde (por ejemplo, en un alojamiento estático), el carrito sigue con el catálogo de la web.
+  const panel = asistente();
+  if (panel) panel.respaldo = async () => (await datos()).values();
+  pintar(panel?.carrito || [], false);
 
   addEventListener('asistente:carrito', async (e) => {
     const lineas = (e as CustomEvent<Linea[]>).detail || [];
@@ -43,7 +47,11 @@ export function initCarrito(_ctx: Ctx) {
     const id = ultimoAnadido; ultimoAnadido = '';
     const p = (await datos()).get(id);
     aviso.innerHTML = `<span>Añadido: <strong></strong></span> <button type="button" class="enlace" data-ver-carrito>Ver carrito</button>`;
-    aviso.querySelector('strong')!.textContent = p?.nombre || 'producto';
+    // Repetir el mismo vino también se nota: el aviso cuenta las unidades y vuelve a entrar.
+    const cantidad = lineas.find((l) => l.id === id)?.cantidad ?? 1;
+    aviso.querySelector('strong')!.textContent = (p?.nombre || 'producto') + (cantidad > 1 ? ` × ${cantidad}` : '');
+    aviso.hidden = true;
+    void aviso.offsetWidth;
     aviso.hidden = false;
     clearTimeout(temporizador);
     temporizador = window.setTimeout(() => { aviso.hidden = true; }, 4500);

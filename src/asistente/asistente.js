@@ -7,6 +7,7 @@
 // un formulario con [data-asistente-buscar] (su campo de texto pasa como primera pregunta) o Ctrl/Cmd + K.
 // Aspecto: variables CSS --ac-* sobre el elemento (ver asistente.css). Eventos en window: "asistente:carrito".
 // API JS: el.abrir(pregunta?), el.cerrar(), el.anadir(id, cantidad?), el.carrito
+// el.respaldo: función opcional que devuelve los productos si la API no responde (el carrito sigue funcionando sin chat).
 
 const HOJA = new URL('./asistente.css', import.meta.url).href;
 const CLAVE = 'asistente-carrito';
@@ -24,6 +25,8 @@ class AsistenteCompras extends HTMLElement {
   #r = null;
   #fmt = null;
   #cargado = null;
+  #listo = false;
+  respaldo = null;
 
   get carrito() { return this.#carrito.map((l) => ({ ...l })); }
 
@@ -72,7 +75,7 @@ ${this.hasAttribute('lanzador') ? `<button class="lanzador" part="lanzador" type
     this.#q('.lanzador')?.addEventListener('click', () => this.abrir());
     this.#q('.btn-cerrar').addEventListener('click', () => this.cerrar());
     dialogo.addEventListener('click', (e) => { if (e.target === dialogo) this.cerrar(); });
-    dialogo.addEventListener('close', () => { this.#ctrl?.abort(); document.documentElement.style.removeProperty('overflow'); window.dispatchEvent(new CustomEvent('asistente:cerrado')); });
+    dialogo.addEventListener('close', () => { if (dialogo.open) return; /* ya se ha vuelto a abrir */ this.#ctrl?.abort(); document.documentElement.style.removeProperty('overflow'); window.dispatchEvent(new CustomEvent('asistente:cerrado')); });
     this.#q('.btn-carrito').addEventListener('click', () => this.#alternarCarrito());
     const entrada = this.#q('textarea');
     entrada.addEventListener('input', () => { entrada.style.height = 'auto'; entrada.style.height = Math.min(entrada.scrollHeight, 160) + 'px'; });
@@ -117,7 +120,10 @@ ${this.hasAttribute('lanzador') ? `<button class="lanzador" part="lanzador" type
       for (const p of catalogo) this.#catalogo.set(String(p.id), p);
     } catch {
       this.#config.error = true;
+      this.#q('textarea').disabled = this.#q('.enviar').disabled = true;
+      try { for (const p of (await this.respaldo?.()) ?? []) this.#catalogo.set(String(p.id), p); } catch { /* sin catálogo no hay carrito */ }
     }
+    this.#listo = true;
     this.#fmt = new Intl.NumberFormat(this.#config.idioma || 'es', { style: 'currency', currency: this.#config.moneda || 'EUR' });
     this.#q('.marca-sub').textContent = this.#config.marca || '';
     this.#q('.aviso-demo').textContent = this.#config.demo ? ' Proyecto de demostración.' : '';
@@ -152,6 +158,7 @@ ${this.hasAttribute('lanzador') ? `<button class="lanzador" part="lanzador" type
       document.documentElement.style.overflow = 'hidden';
       window.dispatchEvent(new CustomEvent('asistente:abierto'));
     }
+    if (matchMedia('(max-width: 720px)').matches) this.#alternarCarrito(false); // en móvil el carrito tapa la conversación
     this.#q('textarea').focus();
     await this.#cargado;
     if (pregunta) this.#enviar(pregunta);
@@ -168,7 +175,8 @@ ${this.hasAttribute('lanzador') ? `<button class="lanzador" part="lanzador" type
     if (this.#config.error) return;
     this.#ctrl?.abort();
     const ctrl = (this.#ctrl = new AbortController());
-    this.#mensajes.push({ rol: 'usuario', texto });
+    const mio = { rol: 'usuario', texto };
+    this.#mensajes.push(mio);
     this.#pintarSugerencias();
     const caja = this.#q('.mensajes');
     // El aviso de IA se queda arriba de la conversación (aunque se abra con una pregunta ya escrita); el titular se va.
@@ -232,7 +240,7 @@ ${this.hasAttribute('lanzador') ? `<button class="lanzador" part="lanzador" type
       a.querySelectorAll('p').forEach((p) => { if (!p.textContent.trim() && !p.children.length) p.remove(); });
       this.#mensajes.push(respuesta);
     } catch (e) {
-      if (ctrl.signal.aborted) { a.remove(); this.#mensajes.pop(); return; }
+      if (ctrl.signal.aborted) { a.remove(); this.#mensajes = this.#mensajes.filter((m) => m !== mio); return; }
       a.classList.remove('cargando');
       a.innerHTML = '<p>No he podido responder. <button type="button" class="enlace" data-accion="reintentar">Reintentar</button></p>';
     }
@@ -264,7 +272,8 @@ ${this.hasAttribute('lanzador') ? `<button class="lanzador" part="lanzador" type
 
   // ---------- carrito ----------
 
-  anadir(id, cantidad = 1, dondeConfirmar = null) {
+  async anadir(id, cantidad = 1, dondeConfirmar = null) {
+    if (!this.#listo) await this.#cargado; // pulsado antes de que llegue el catálogo: se añade en cuanto esté
     const p = this.#catalogo.get(String(id));
     if (!p || p.stock === 0) return;
     const l = this.#carrito.find((x) => x.id === p.id);

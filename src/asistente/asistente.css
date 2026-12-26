@@ -136,6 +136,7 @@ button { cursor: pointer; }
 .composer { display: flex; gap: 10px; align-items: flex-end; margin: 0 clamp(18px, 3vw, 32px); padding: 10px 10px 10px 18px; background: var(--ac-superficie); border-radius: calc(var(--ac-radio) * 1.2); }
 .composer textarea { flex: 1; scrollbar-width: none; border: 0; background: transparent; resize: none; padding: 0.55em 0; font-size: 1.05rem; line-height: 1.4; max-height: 160px; }
 .composer textarea:focus-visible { outline: none; }
+.composer textarea:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .composer:focus-within { outline: 2px solid var(--ac-acento); outline-offset: 2px; }
 .enviar { background: var(--ac-tinta); color: var(--ac-fondo); border: 0; border-radius: var(--ac-radio-boton); padding: 0.7em 1.3em; font-weight: 600; transition: transform 0.2s var(--ac-curva); }
 .enviar:active { transform: scale(0.96); }

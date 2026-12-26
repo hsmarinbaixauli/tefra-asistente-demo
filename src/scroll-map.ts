@@ -1,4 +1,4 @@
-// Fuente única de duraciones y puntos de cada beat (docs/scroll-map.md).
+// Fuente única de duraciones y puntos de cada beat.
 // Las duraciones van en % de la altura de la ventana (100 = una pantalla de scroll).
 // Los tramos [inicio, fin] van en progreso 0-1 de la escena fijada.
 export const beats = {
@@ -23,17 +23,17 @@ export const beats = {
     repetir: [0.6, 0.78] as const, // zoco → campo (3 → 4)
     foto: [0.86, 1.0] as const, // el campo de puntos se convierte en La Geria real
     textos: [0.0, 0.29, 0.59] as const, // cuándo entra cada verbo
-    alfaFinal: 0.22, // la ceniza queda tenue sobre la foto
+    apaga: [0.84, 0.93] as const, // la ceniza se va del todo mientras entra la foto: no queda nada encima
   },
   noche: {
     // sin foto: el alisio cruza el campo de ceniza y deja el rocío dentro de cada hoyo
-    durationVh: { desktop: 260, mobile: 220 },
+    durationVh: { desktop: 210, mobile: 175 },
     scrub: 1,
-    vuelve: [0.0, 0.14] as const, // la ceniza recupera intensidad al dejar atrás la foto de La Geria
-    viento: [0.06, 0.3] as const, // campo → alisio (4 → 5): las piedras se quedan, el resto se vuelve aire
-    rocio: [0.5, 0.68] as const, // alisio → rocío (5 → 6): la humedad cae dentro de cada hoyo
-    anochece: [0.0, 0.45] as const, // la piedra se enfría a azul; el rocío no
-    remate: [0.66, 0.76] as const, // "La planta bebe del aire."
+    // la escena abre ya con el alisio, y solo cuando está fijada: el viñedo del hoyo no se repite ni asoma por detrás
+    entra: [0.0, 0.12] as const,
+    rocio: [0.42, 0.62] as const, // alisio → rocío (5 → 6): la humedad cae dentro de cada hoyo
+    anochece: [0.0, 0.4] as const, // la piedra se enfría a azul; el rocío no
+    remate: [0.6, 0.72] as const, // "La planta bebe del aire."
     apaga: [0.9, 1.0] as const, // la ceniza se apaga antes de 1730
   },
   top: {
@@ -45,7 +45,7 @@ export const beats = {
     // avance del cambio (0-1) en que la cortina cruza cada pieza del DOM: ahí cambia su color.
     // La ficha se oculta entre fichaSale y fichaEntra, mientras la cortina pasa por encima.
     ui: {
-      escritorio: { fichaSale: 0.6, fichaEntra: 0.9, izq: 0.86, der: 0.2, pes: 0.37 },
+      escritorio: { fichaSale: 0.4, fichaEntra: 0.88, izq: 0.86, der: 0.2, pes: 0.37 },
       movil: { fichaSale: 0.14, fichaEntra: 0.9, izq: 0.86, der: 0.26, pes: 0.72 },
     },
     arco: 0.2, // cuánto se adelanta el centro de la cortina (fracción del ancho)
@@ -53,13 +53,13 @@ export const beats = {
     ancho: 9, // qué rápido se apaga la deformación al alejarse de la cortina
     viaje: 0.75, // cuánto viaja la botella al entrar y salir (fracción del ancho)
     vaiven: { rigidez: 70, freno: 7, empuje: 0.05, maximo: 0.07 }, // la botella se balancea con la velocidad del scroll
-    saltoS: 1.3, // duración del salto al pulsar una pestaña
+    cambioS: 1.1, // lo que tarda la cortina al pulsar una pestaña o una flecha
   },
   // la ceniza solo se dibuja del gancho al final del pin de la noche
   vigiaCeniza: { start: 'top bottom', end: 'bottom bottom' },
   // el HUD acompaña la historia del hoyo a las uvas
   hud: { start: 'top 40%', end: 'top 80%' },
-  relevo: { sale: 0.04, entra: 0.05, antes: 0.02, despues: 0.01, y: 28 }, // cambio de verbo en el hoyo
+  relevo: { sale: 0.04, entra: 0.05, antes: 0.02, despues: 0.02, y: 28 }, // cambio de verbo en el hoyo
   ganchoSalida: { yPercent: -18, opacidadHasta: 0.7, zoom: 1.12 },
   anioCifra: { scrub: 0.4, y: [-6, 8] as const },
   lenis: { lerp: 0.11, offset: -56 },

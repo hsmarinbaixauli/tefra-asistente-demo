@@ -40,13 +40,13 @@ The site footer labels them as AI-generated.
 
 ## Fonts
 
-They are installed from npm (`@fontsource-variable/*`) and bundled at build time. All three are under the SIL Open Font License 1.1:
+Anybody and Archivo are installed from npm (`@fontsource-variable/*`) and bundled at build time. Climate Crisis ships in `src/fuentes/`, cut down to the four digits of “1730” (license next to it). All three are under the SIL Open Font License 1.1:
 
 | Font | Package | Copyright |
 |---|---|---|
 | Anybody | `@fontsource-variable/anybody` | The Anybody Project Authors |
 | Archivo | `@fontsource-variable/archivo` | The Archivo Project Authors |
-| Climate Crisis | `@fontsource-variable/climate-crisis` | The Climate Crisis Project Authors |
+| Climate Crisis | `src/fuentes/climate-crisis-1730.woff2` | The Climate Crisis Project Authors |
 
 ## Libraries
 

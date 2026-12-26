@@ -15,7 +15,7 @@ function mulberry(a: number) {
 const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
 
 /** Muestrea N puntos de un texto pintado en un canvas (la marca). */
-export function formaTexto(n: number, texto: string, fuente: string, aspect: number, alto = 0.62, dx = 0, dy = 0.12): Forma {
+export function formaTexto(n: number, texto: string, fuente: string, aspect: number, alto: number, dy: number): Forma {
   const W = 1400, H = 420;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d', { willReadFrequently: true })!;
@@ -28,11 +28,11 @@ export function formaTexto(n: number, texto: string, fuente: string, aspect: num
   for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 128) llenos.push(x, y);
   const out = new Float32Array(n * 3);
   // La marca cabe en el ancho disponible: en móvil se reduce.
-  const escala = Math.min(alto / (H / W * 2) , (aspect * 1.7) / 2) ;
+  const escala = Math.min(alto / (H / W * 2), (aspect * 1.7) / 2);
   for (let i = 0; i < n; i++) {
     const k = (Math.floor(rnd() * (llenos.length / 2))) * 2;
     const px = (llenos[k] + rnd() * 2) / W - 0.5, py = (llenos[k + 1] + rnd() * 2) / H - 0.5;
-    out[i * 3] = px * 2 * escala + dx;
+    out[i * 3] = px * 2 * escala;
     out[i * 3 + 1] = -py * 2 * escala * (H / W) + dy;
     out[i * 3 + 2] = rnd() < 0.08 ? 1 : 0;
   }
@@ -51,7 +51,7 @@ export function formaNube(n: number, aspect: number): Forma {
 }
 
 /** El hoyo visto desde arriba: anillos de ceniza más densos en el borde y la cepa en el centro. */
-export function formaHoyo(n: number, r = 0.62, cx = 0, cy = 0): Forma {
+export function formaHoyo(n: number, r: number, cx: number, cy: number): Forma {
   const out = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     const u = rnd();
@@ -68,7 +68,7 @@ export function formaHoyo(n: number, r = 0.62, cx = 0, cy = 0): Forma {
 }
 
 /** El zoco: media luna de piedra que abraza el hoyo por el lado del alisio (noreste). */
-export function formaZoco(n: number, r = 0.62, cx = 0, cy = 0): Forma {
+export function formaZoco(n: number, r: number, cx: number, cy: number): Forma {
   const out = new Float32Array(n * 3);
   const inicio = Math.PI * -0.05, arco = Math.PI * 1.1; // de este a oeste por el norte
   for (let i = 0; i < n; i++) {
@@ -87,7 +87,7 @@ export function formaZoco(n: number, r = 0.62, cx = 0, cy = 0): Forma {
 
 /** El campo: cientos de medias lunas al tresbolillo, como La Geria vista desde arriba.
  *  Devuelve también el centro de cada hoyo, para que la noche pueda dejar el rocío dentro. */
-export function formaCampo(n: number, aspect: number, xMin = -Infinity, yMax = Infinity, paso = 0.26): Forma & { centros?: Float32Array } {
+export function formaCampo(n: number, aspect: number, xMin: number, yMax: number, paso: number): Forma & { centros?: Float32Array } {
   const out = new Float32Array(n * 3) as Forma & { centros?: Float32Array };
   const centros = new Float32Array(n * 2);
   const filas = Math.ceil(2.4 / paso), cols = Math.ceil((aspect * 2.4) / paso);
