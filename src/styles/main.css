@@ -312,7 +312,7 @@ section > * { position: relative; z-index: 2; }
 .cabecera.oculta ~ main .filtros { top: 0; } /* sin cabecera no queda un hueco por el que asomen las tarjetas */
 .filtro {
   border: 0; border-radius: 0; background: var(--ceniza-2); color: var(--hueso); padding: .7em 1.05em; font-weight: 560;
-  transition: background-color .25s ease, color .25s ease;
+  transition: background-color .12s ease, color .12s ease;
 }
 .filtro:hover { background: var(--ceniza-3); }
 .filtro[aria-pressed="true"] { background: var(--hueso); color: var(--ceniza); }

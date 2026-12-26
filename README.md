@@ -167,6 +167,8 @@ npm test                     # 34 unit and end-to-end tests with a fake model; n
 lms server start             # LM Studio on http://localhost:1234
 (cd evals/cargador && npm ci)   # model loader (LM Studio SDK), needed by npm run modelo and by the evals
 npm run modelo               # loads it with 34 GPU layers, 8,192 context, 1 parallel slot (asistente/asistente.config.json)
+npx playwright install chromium   # once, for the browser tests
+npm run test:web             # builds the site and checks layout, filters, cart and server in a real browser
 npm run dev                  # http://localhost:4000 (if the port is taken: npm run dev -- --port 4100)
 npm run probar               # end-to-end check against the real model; ends with "Todo correcto."
 ```

@@ -1,7 +1,7 @@
-// B06 · Tienda: filtros que reordenan la rejilla con Flip y ficha rápida que crece desde la botella.
+// B06 · Tienda: filtros de la rejilla y ficha rápida que crece desde la botella.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, type Ctx } from '../ctx';
+import { $, $$, saltarA, sinSeguir, type Ctx } from '../ctx';
 import { asistente, anadir } from '../ui/carrito';
 
 type Producto = {
@@ -25,7 +25,7 @@ export function datos() {
   return catalogo;
 }
 
-// Flip solo hace falta en la tienda: se descarga al acercarse a ella (o en el primer clic).
+// Flip solo hace falta para abrir la ficha: se descarga al acercarse a la tienda (o en el primer clic).
 let flip: Promise<typeof import('gsap/Flip').Flip | null> | null = null;
 const cargarFlip = () => (flip ??= import('gsap/Flip').then(({ Flip }) => { gsap.registerPlugin(Flip); return Flip; }).catch(() => null));
 
@@ -38,42 +38,44 @@ export function initTienda(ctx: Ctx) {
   const anuncio = $('[data-filtro-anuncio]');
   if (rejilla && filtros) {
     const celdas = $$<HTMLLIElement>('.vino', rejilla);
-    let enCurso: gsap.core.Timeline | null = null;
+    const fotos = $$<HTMLImageElement>('img', rejilla);
+    let salida: gsap.core.Tween | null = null;
+    let pedido: HTMLButtonElement | null = null;
     new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); cargarFlip(); datos(); } }, { rootMargin: '100% 0px' }).observe(rejilla);
-    filtros.addEventListener('click', async (e) => {
-      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filtro]');
-      if (!b || b.getAttribute('aria-pressed') === 'true') return;
-      const f = b.dataset.filtro!;
-      $$('[data-filtro]', filtros).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      const Flip = pocoMovimiento() ? null : await cargarFlip();
-      if (b.getAttribute('aria-pressed') !== 'true') return; // mientras se descargaba se ha pulsado otro filtro
-      // Con la barra pegada arriba, la rejilla vuelve a su principio: si no, al encoger dejaría a la persona en otra sección.
-      if (getComputedStyle(filtros).position === 'sticky') {
-        const cabecera = $('[data-cabecera]')!.offsetHeight, y = rejilla.getBoundingClientRect().top + scrollY - cabecera - filtros.offsetHeight - 28;
-        if (scrollY > y) { if (ctx.lenis) ctx.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); }
-      }
-      const estado = Flip?.getState(celdas);
-      enCurso?.progress(1);
+    // Quien se acerca a los filtros va a ver otras botellas: se piden ya, para que no aparezcan a destiempo.
+    const pedirFotos = () => fotos.forEach((i) => { i.loading = 'eager'; });
+    for (const ev of ['pointerover', 'focusin']) filtros.addEventListener(ev, pedirFotos, { once: true });
+
+    // El cambio va en dos tiempos y nunca hay dos tarjetas en el mismo sitio: la rejilla se apaga,
+    // se recoloca mientras no se ve y las tarjetas aparecen ya en su lugar.
+    const recolocar = () => {
+      salida = null;
+      const b = pedido!, f = b.dataset.filtro!;
       gsap.killTweensOf(celdas);
       gsap.set(celdas, { clearProps: 'opacity,transform' });
-      rejilla.style.minHeight = '';
-      let visibles = 0;
-      celdas.forEach((li) => {
-        const ver = f === 'todos' || li.dataset.filtro === f || li.dataset.filtro === 'todos';
-        li.hidden = !ver;
-        if (ver && !li.classList.contains('vino-asistente')) visibles++;
-      });
-      if (anuncio) anuncio.textContent = `${visibles} ${visibles === 1 ? 'producto' : 'productos'} en «${b.textContent?.trim()}»`;
+      // Con la barra pegada arriba, la rejilla vuelve a su principio: si no, al encoger dejaría a la persona en otra sección.
+      const barra = getComputedStyle(filtros);
+      if (barra.position === 'sticky') {
+        const y = rejilla.getBoundingClientRect().top + scrollY - filtros.getBoundingClientRect().bottom - parseFloat(barra.marginBottom);
+        if (y < scrollY - 1) saltarA(ctx, y);
+      }
+      celdas.forEach((li) => { li.hidden = !(f === 'todos' || li.dataset.filtro === f || li.dataset.filtro === 'todos'); });
+      const vistas = celdas.filter((li) => !li.hidden), total = vistas.filter((li) => !li.classList.contains('vino-asistente')).length;
+      if (anuncio) anuncio.textContent = `${total} ${total === 1 ? 'producto' : 'productos'} en «${b.textContent?.trim()}»`;
       // La página ha cambiado de alto: lo que hay debajo se vuelve a medir (si no, no llegaba a aparecer).
-      ScrollTrigger.refresh();
-      if (!Flip || !estado) return;
-      rejilla.style.minHeight = `${rejilla.offsetHeight}px`; // Flip saca las tarjetas del flujo: la rejilla no se hunde
-      enCurso = Flip.from(estado, {
-        duration: 0.7, ease: 'expo.out', absolute: true, scale: true, nested: true,
-        onComplete: () => { rejilla.style.minHeight = ''; },
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.03 }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.94, duration: 0.3, ease: 'power2.in' }),
-      });
+      sinSeguir(() => ScrollTrigger.refresh());
+      gsap.set(rejilla, { clearProps: 'opacity' });
+      if (pocoMovimiento()) return;
+      const enPantalla = vistas.filter((li) => li.getBoundingClientRect().top < innerHeight);
+      gsap.fromTo(enPantalla, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: { amount: 0.12 }, clearProps: 'opacity,transform' });
+    };
+    filtros.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filtro]');
+      if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      $$('[data-filtro]', filtros).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      pedido = b;
+      if (pocoMovimiento()) recolocar();
+      else salida ??= gsap.to(rejilla, { opacity: 0, duration: 0.14, ease: 'power1.in', onComplete: recolocar }); // si ya se está apagando, vale el último filtro
     });
   }
 

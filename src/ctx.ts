@@ -1,4 +1,5 @@
 import type Lenis from 'lenis';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Ceniza } from './fx/ceniza';
 
 /** Estado compartido entre secciones. */
@@ -14,6 +15,20 @@ export const marcadores = import.meta.env.DEV && location.search.includes('marca
 export function fijar(sec: HTMLElement, durationVh: { desktop: number; mobile: number }, ctx: Ctx) {
   sec.style.setProperty('--recorrido', String(ctx.movil ? durationVh.mobile : durationVh.desktop));
   return { trigger: sec, start: 'top top', end: 'bottom bottom', markers: marcadores };
+}
+/** Cambios de scroll que hace la web, no la persona: la cabecera no se esconde ni aparece por ellos. */
+export const salto = { activo: false };
+export function sinSeguir(f: () => void) {
+  salto.activo = true;
+  try { f(); } finally { salto.activo = false; }
+}
+/** Lleva el scroll a `y` en el acto. */
+export function saltarA(ctx: Ctx, y: number) {
+  sinSeguir(() => {
+    if (ctx.lenis) ctx.lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo({ top: y, behavior: 'instant' });
+    ScrollTrigger.update();
+  });
 }
 export const $ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = document) => raiz.querySelector<T>(sel);
 export const $$ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = document) => [...raiz.querySelectorAll<T>(sel)];

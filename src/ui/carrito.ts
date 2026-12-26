@@ -47,7 +47,11 @@ export function initCarrito(_ctx: Ctx) {
     const id = ultimoAnadido; ultimoAnadido = '';
     const p = (await datos()).get(id);
     aviso.innerHTML = `<span>Añadido: <strong></strong></span> <button type="button" class="enlace" data-ver-carrito>Ver carrito</button>`;
-    aviso.querySelector('strong')!.textContent = p?.nombre || 'producto';
+    // Repetir el mismo vino también se nota: el aviso cuenta las unidades y vuelve a entrar.
+    const cantidad = lineas.find((l) => l.id === id)?.cantidad ?? 1;
+    aviso.querySelector('strong')!.textContent = (p?.nombre || 'producto') + (cantidad > 1 ? ` × ${cantidad}` : '');
+    aviso.hidden = true;
+    void aviso.offsetWidth;
     aviso.hidden = false;
     clearTimeout(temporizador);
     temporizador = window.setTimeout(() => { aviso.hidden = true; }, 4500);

@@ -10,11 +10,13 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "node --test asistente/guardas.test.mjs asistente/rag.test.mjs asistente/reintento.test.mjs",
+    "test:web": "npm run build && node --test pruebas/web.test.mjs",
     "probar": "node asistente/probar.mjs",
     "modelo": "node evals/cargador/cargar.mjs --config asistente/asistente.config.json"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "playwright": "1.63.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   },

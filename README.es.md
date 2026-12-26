@@ -173,6 +173,8 @@ npm test                     # 34 tests unitarios y de extremo a extremo con un 
 lms server start             # LM Studio en http://localhost:1234
 (cd evals/cargador && npm ci)   # cargador del modelo (SDK de LM Studio), lo necesitan npm run modelo y las evals
 npm run modelo               # lo carga con 34 capas en GPU, contexto de 8.192 y 1 petición en paralelo (asistente/asistente.config.json)
+npx playwright install chromium   # una vez, para las pruebas en el navegador
+npm run test:web             # compila la web y comprueba diseño, filtros, carrito y servidor en un navegador real
 npm run dev                  # http://localhost:4000 (si el puerto está ocupado: npm run dev -- --port 4100)
 npm run probar               # prueba de extremo a extremo con el modelo real; acaba en «Todo correcto.»
 ```
