@@ -40,12 +40,12 @@ function dirigirCeniza() {
   const h = beats.hoyo, n = beats.noche;
   const pg = ctx.progreso.gancho(), ph = ctx.progreso.hoyo(), pn = ctx.progreso.noche();
   if (pn > 0) {
-    c.morph = 4 + tramo(pn, n.viento) + tramo(pn, n.rocio);
-    c.alpha = gsap.utils.interpolate(h.alfaFinal, 1, tramo(pn, n.vuelve)) * (1 - tramo(pn, n.apaga));
+    c.morph = 5 + tramo(pn, n.rocio);
+    c.alpha = tramo(pn, n.entra) * (1 - tramo(pn, n.apaga));
     c.noche = tramo(pn, n.anochece);
   } else if (ph > 0) {
     c.morph = 1 + tramo(ph, h.cavar) + tramo(ph, h.proteger) + tramo(ph, h.repetir);
-    c.alpha = gsap.utils.interpolate(1, h.alfaFinal, tramo(ph, h.foto));
+    c.alpha = 1 - tramo(ph, h.apaga);
     c.noche = 0;
   } else {
     c.morph = gsap.utils.interpolate(beats.gancho.morph[0], beats.gancho.morph[1], tramo(pg, beats.gancho.erupcion));

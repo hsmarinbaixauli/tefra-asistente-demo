@@ -1,9 +1,9 @@
 // B05b · Los más pedidos: escena fijada en la que el scroll pasa de un vino a otro.
 // Una cortina curva barre la pantalla, las letras gigantes se licúan a su paso y la botella entra
-// balanceándose. Las pestañas y las flechas solo mueven el scroll: el scroll es la única fuente de verdad.
+// balanceándose. Las pestañas y las flechas pasan la cortina directamente de un vino a otro y dejan el scroll en su parada.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, fijar, type Ctx } from '../ctx';
+import { $, $$, fijar, saltarA, type Ctx } from '../ctx';
 import { beats } from '../scroll-map';
 import type { Cortina } from '../fx/cortina';
 
@@ -75,7 +75,7 @@ export function initTop(ctx: Ctx) {
   const pintarUi = (a: number, z: number, te: number) => {
     const u = ctx.movil ? b.ui.movil : b.ui.escritorio;
     const ficha = te < u.fichaSale ? a : te > u.fichaEntra ? z : -1;
-    const izq = te > u.izq ? z : a, der = te > u.der ? z : a, pes = te > u.pes ? z : a, actual = te > 0.5 ? z : a;
+    const izq = te > u.izq ? z : a, der = te > u.der ? z : a, pes = te > u.pes ? z : a, actual = cambio?.destino ?? (te > 0.5 ? z : a);
     if (ficha !== estadoUi.ficha) vinos.forEach((li, k) => li.classList.toggle('es-activo', k === ficha));
     if (izq !== estadoUi.izq) escena.style.setProperty('--tono-izq', vinos[izq].dataset.tinta!);
     if (der !== estadoUi.der) escena.style.setProperty('--tono-der', vinos[der].dataset.tinta!);
@@ -87,6 +87,10 @@ export function initTop(ctx: Ctx) {
     Object.assign(estadoUi, { ficha, izq, der, pes, actual });
   };
 
+  // cambio pedido con una pestaña o una flecha: mientras dura, manda sobre el scroll
+  let cambio: { a: number; z: number; t: number; destino: number } | null = null;
+  let pase: gsap.core.Tween | null = null;
+
   // vaivén: un muelle que empuja la velocidad del scroll y luego se calma.
   // Con la escena quieta y el muelle asentado no se redibuja.
   let giro = 0, velGiro = 0, ultimoP = -1, ultimoT = performance.now(), sucio = true;
@@ -95,8 +99,8 @@ export function initTop(ctx: Ctx) {
     const dt = Math.min(0.05, (ahora - ultimoT) / 1000) || 0.016;
     ultimoT = ahora;
     const p = estado.p;
-    const vel = ultimoP < 0 ? 0 : (p - ultimoP) / dt;
-    const quieto = p === ultimoP;
+    const vel = ultimoP < 0 || cambio ? 0 : (p - ultimoP) / dt;
+    const quieto = p === ultimoP && !cambio;
     ultimoP = p;
     const v = b.vaiven;
     const objetivo = gsap.utils.clamp(-v.maximo, v.maximo, -vel * v.empuje);
@@ -104,7 +108,7 @@ export function initTop(ctx: Ctx) {
     giro += velGiro * dt;
     const asentado = Math.abs(giro) < 1e-4 && Math.abs(velGiro) < 1e-4;
     if (asentado) { giro = 0; velGiro = 0; }
-    const { a, z, t } = tramo(p);
+    const { a, z, t } = cambio ?? tramo(p);
     const te = suave(t);
     if (cortina && glVivo) {
       if (!quieto || !asentado || sucio || t > 0) sucio = !cortina.dibujar(a, z, te, ahora / 1000, giro);
@@ -140,9 +144,29 @@ export function initTop(ctx: Ctx) {
     const st = tl.scrollTrigger!;
     const k = gsap.utils.clamp(0, n - 1, i);
     const y = st.start + (st.end - st.start) * b.paradas[k];
-    if (ctx.lenis) ctx.lenis.scrollTo(y, { duration: b.saltoS });
-    else window.scrollTo({ top: y, behavior: 'smooth' });
+    // aún entrando o saliendo de la escena: el scroll lleva hasta ella
+    if (scrollY < st.start - 1 || scrollY > st.end + 1) {
+      if (ctx.lenis) ctx.lenis.scrollTo(y, { duration: b.cambioS });
+      else window.scrollTo({ top: y, behavior: 'smooth' });
+      return;
+    }
+    if (pase) { siguiente = k; pase.timeScale(3); return; } // termina deprisa el cambio en curso y encadena
+    const desde = estadoUi.actual;
+    if (k === desde) return;
+    // La escena está fijada: mover el scroll de golpe no se ve, y la cortina va directa, sin pasar por los vinos de en medio.
+    cambio = { a: Math.min(desde, k), z: Math.max(desde, k), t: k > desde ? 0 : 1, destino: k };
+    saltarA(ctx, y);
+    st.getTween()?.progress(1);
+    pase = gsap.to(cambio, {
+      t: k > desde ? 1 : 0, duration: b.cambioS, ease: 'none',
+      onComplete: () => {
+        cambio = null; pase = null; sucio = true;
+        const i = siguiente; siguiente = null;
+        if (i !== null) { tick(); ir(i); }
+      },
+    });
   };
+  let siguiente: number | null = null;
   const alPulsar = (e: Event) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-top-ir],[data-top-paso]');
     if (!el || el.getAttribute('aria-disabled') === 'true') return;
@@ -165,6 +189,7 @@ export function initTop(ctx: Ctx) {
     ScrollTrigger.removeEventListener('refresh', medir);
     gsap.ticker.remove(tick);
     vigia.kill();
+    pase?.kill();
     tl.scrollTrigger?.kill();
     tl.kill();
     cortina?.destroy();

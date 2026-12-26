@@ -240,6 +240,7 @@ export class Ceniza {
     this.#puntero[0] += (this.#punteroObj[0] - this.#puntero[0]) * 0.12;
     this.#puntero[1] += (this.#punteroObj[1] - this.#puntero[1]) * 0.12;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (this.alpha <= 0) return; // apagada entre escenas: no hay nada que dibujar
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(this.#prog); gl.bindVertexArray(this.#vao);
     gl.uniform1f(u.uMorph, this.morph); gl.uniform1f(u.uTime, t); gl.uniform1f(u.uAspect, this.#aspect);

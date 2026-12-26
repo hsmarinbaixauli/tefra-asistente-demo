@@ -274,9 +274,9 @@ section > * { position: relative; z-index: 2; }
 .js-escenas .top-gl .top-visual { opacity: 0; }
 .js-escenas .top-fijo .top-ficha {
   position: absolute; left: var(--margen); bottom: 28px; width: min(500px, 40vw); gap: 6px;
-  opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .6s var(--curva);
+  opacity: 0; transform: translateY(14px); transition: opacity .14s ease, transform 0s .14s; /* sale deprisa: nunca se cruzan los textos de dos vinos */
 }
-.js-escenas .top-fijo .es-activo .top-ficha { opacity: 1; transform: none; transition-delay: .08s; }
+.js-escenas .top-fijo .es-activo .top-ficha { opacity: 1; transform: none; transition: opacity .35s ease .14s, transform .6s var(--curva) .14s; }
 .js-escenas .top-fijo .top-vino:not(.es-activo) .top-ficha { pointer-events: none; }
 .js-escenas .top-fijo .top-desc { font-size: var(--t-nota); }
 .js-escenas .top-fijo .top-sello { display: grid; place-items: center; position: absolute; z-index: 2; top: calc(var(--cab) + 14px); right: var(--margen); width: 112px; aspect-ratio: 1; }

@@ -7,12 +7,14 @@ description: Comprueba la web de Tefra de punta a punta en un navegador real. Ú
 
 1. `npm install` si falta `node_modules`. La primera vez, también `npx playwright install chromium`.
 2. `npm test`: 34 pruebas del asistente. No necesita ningún modelo.
-3. `npm run test:web`: compila y prueba la web en Chromium. Tarda unos 3 minutos.
+3. `npm run test:web`: compila y prueba la web en Chromium. Tarda unos 4 minutos.
 4. Si algo falla, arregla la causa. No subas márgenes ni borres comprobaciones para que pase.
 
 ## Qué cubre `pruebas/web.test.mjs`
 
 - Seis tamaños de pantalla: textos fuera de la pantalla, scroll horizontal, saltos de diseño, bloques que no aparecen y errores de consola.
+- Puntos de ceniza: se apagan del todo al llegar la foto de La Geria y no vuelven hasta la noche.
+- Los más pedidos: las pestañas van directas al vino elegido y no se cruzan los textos.
 - Filtros: ninguna tarjeta se monta sobre otra **en ningún fotograma**, y la barra no se mueve bajo el cursor.
 - Carrito con la API lenta y sin API, ficha de producto y direcciones mal formadas en el servidor.
 

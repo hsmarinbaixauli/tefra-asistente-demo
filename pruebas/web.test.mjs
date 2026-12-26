@@ -1,4 +1,4 @@
-// Pruebas de la web en un navegador de verdad: diseño, filtros, carrito y servidor.
+// Pruebas de la web en un navegador de verdad: diseño, puntos, filtros, botellas, carrito y servidor.
 //   npm run test:web             compila, levanta la web y la prueba
 //   WEB_URL=http://… node --test pruebas/web.test.mjs    prueba una web que ya está en marcha
 import test, { before, after } from 'node:test';
@@ -143,6 +143,59 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       await bajarA(p, s);
       assert.ok(await p.evaluate((q) => Math.min(...[...document.querySelectorAll(`${q} [data-entrar], ${q} .letra`)].map((e) => +getComputedStyle(e).opacity)), s) > 0.9, `${s} no aparece`);
     }
+    await p.context().close();
+  });
+}
+
+test('botellas: las pestañas van directas, sin pasar por el vino de en medio', async () => {
+  const p = await abrir();
+  await bajarA(p, '[data-top]', 230);
+  await p.evaluate(() => {
+    window.__vinos = [];
+    const mirar = () => { window.__vinos.push([...document.querySelectorAll('[data-top-vino]')].map((e, k) => (+getComputedStyle(e.querySelector('.top-ficha')).opacity > 0.1 ? k : -1)).filter((k) => k >= 0)); requestAnimationFrame(mirar); };
+    mirar();
+  });
+  const activa = () => p.evaluate(() => [...document.querySelectorAll('[data-top-ir]')].findIndex((e) => e.getAttribute('aria-current') === 'true'));
+  await p.click('[data-top-ir="2"]');
+  await p.waitForTimeout(2000);
+  const vistos = await p.evaluate(() => window.__vinos);
+  assert.equal(await activa(), 2);
+  assert.ok(!vistos.flat().includes(1), 'aparece el vino de en medio');
+  assert.ok(vistos.every((v) => v.length <= 1), 'se cruzan los textos de dos vinos');
+  await p.click('[data-top-paso="-1"]');
+  await p.waitForTimeout(150);
+  await p.click('[data-top-ir="0"]'); // en mitad del cambio
+  await p.waitForTimeout(3000);
+  assert.equal(await activa(), 0);
+  await p.mouse.wheel(0, 40); // el scroll sigue desde ahí
+  await p.waitForTimeout(1200);
+  assert.equal(await activa(), 0);
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+});
+
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  test(`puntos ${w}: se apagan del todo al llegar la foto y vuelven con la noche`, async () => {
+    const p = await abrir(w, h);
+    const { hoyo, noche } = await p.evaluate(() => {
+      const caja = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return { y: r.top + scrollY, largo: r.height - innerHeight }; };
+      return { hoyo: caja('#hoyo'), noche: caja('#noche') };
+    });
+    // solo el lienzo: si con él y sin él la pantalla es idéntica, no hay ningún punto
+    await p.addStyleTag({ content: 'body > *:not([data-ceniza]) { visibility: hidden !important; } body > * * { visibility: hidden !important; } .sin-lienzo [data-ceniza] { visibility: hidden !important; }' });
+    const hayPuntos = async (y) => {
+      await p.evaluate((v) => window.scrollTo(0, v), y);
+      await p.waitForTimeout(2600);
+      const con = await p.screenshot();
+      await p.evaluate(() => document.documentElement.classList.add('sin-lienzo'));
+      const sin = await p.screenshot();
+      await p.evaluate(() => document.documentElement.classList.remove('sin-lienzo'));
+      return !con.equals(sin);
+    };
+    assert.equal(await hayPuntos(hoyo.y + hoyo.largo * 0.8), true, 'el viñedo de puntos no se ve');
+    assert.equal(await hayPuntos(hoyo.y + hoyo.largo), false, 'quedan puntos sobre la foto');
+    assert.equal(await hayPuntos(hoyo.y + hoyo.largo + h / 2), false, 'quedan puntos entre las dos escenas');
+    assert.equal(await hayPuntos(noche.y + noche.largo * 0.3), true, 'el alisio no se ve');
     await p.context().close();
   });
 }
